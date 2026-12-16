@@ -1,0 +1,24 @@
+{
+  "title": "The Limits of Bayesian Representation: Discovery, prior regularity and the observation of opportunities",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>A buyer repeatedly declines projects because she has never conceived of a diagnostic that would help her operate them. What must a fully aware Bayesian model assume to reproduce these decisions across experiments, if it must use one prior and one fixed signal structure for all of them? We study systems of n experiments in which every collection obtained by deleting one experiment has a Bayesian explanation. If each such explanation uses a prior whose largest-to-smallest probability ratio is at most K, the reduction in perceived diagnostic accuracy needed to explain all n experiments is at most (1-t)(K-1)/(n+K-2), where t is the safe return, and a finite system attains the bound. A lower bound alpha on the probability of receiving offers under the local explanations gives a second bound. We reduce the joint problem to a finite, nonconvex optimization over at most 2^n patterns and show that the first bound is attained exactly when alpha &le; min{1/[t(n+K-1)], (n+K-2)/[(1-t)(n+K-1)]}. In a cycle of offers, an intermediary who observes the state chooses whether to expand delivery. The smallest equilibrium probability of investment, the distance from universal rejection, has a closed form for every payoff ratio and falls discontinuously when the ratio reaches one half. With automatic delivery, a uniform population and at least three experiments, recording how often offers could arrive, alongside choices, reduces the smallest inconsistent collection from n experiments to two. The results restrict one class of Bayesian explanations; they do not identify unawareness and do not refute the Harsanyi framework.</p><p>Limits: a violation rejects one class of explanations (one prior and one signal structure across experiments) and does not identify unawareness; ratio bounds depend on the given set of states; beyond the region where that bound is attained the joint problem has no closed form, no claim of polynomial running time and no claim that its supremum is attained by a finite system, its numerical brackets use floating-point linear programs, and in the n = 3 example the value is only known to lie in [1/7, 0.2); the strategic results use specific payoffs, delivery probabilities and information; the eligibility results assume automatic delivery and a uniform population; the programs check constructions and values for small n and selected parameters and verify no statement for all parameters.</p><p>The paper, its LaTeX source, the programs (Python 3.11.0 with NumPy, SciPy and Matplotlib) and their saved outputs are at https://github.com/tatashbar/limits-of-bayesian-representation; the file code/README.md gives the command, the run time and the statements checked by each program.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. Not yet peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "unawareness",
+    "Bayesian rationalizability",
+    "misspecification",
+    "information design",
+    "revealed preference"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

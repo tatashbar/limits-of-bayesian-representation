@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Bayesian Representation: Discovery, prior regularity and the observation of opportunities},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\DeclareTextCommandDefault{\textdagger}{\ensuremath{\dagger}}
+\DeclareTextCommandDefault{\textdaggerdbl}{\ensuremath{\ddagger}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabular}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eb}{\bar e}
+\newcommand{\bb}{\bar b}
+\newcommand{\Vp}{V_{\rm p}}
+\newcommand{\Vs}{V_{\rm s}}
+\title{The Limits of Bayesian Representation\\[6pt] \large Discovery, prior regularity and the observation of opportunities}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026\\[2pt] Not yet peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+A buyer repeatedly declines projects because she has never conceived of a diagnostic that would help her operate them. What must a fully aware Bayesian model assume to reproduce these decisions across experiments, if it must use one prior and one fixed signal structure for all of them? We study systems of $n$ experiments in which every collection obtained by deleting one experiment has a Bayesian explanation. If each such explanation uses a prior whose largest-to-smallest probability ratio is at most $K$, the reduction in perceived diagnostic accuracy needed to explain all $n$ experiments is at most $(1-t)(K-1)/(n+K-2)$, where $t$ is the safe return, and a finite system attains the bound. A lower bound $\alpha$ on the probability of receiving offers under the local explanations gives a second bound. We reduce the joint problem to a finite, nonconvex optimization over at most $2^n$ patterns and show that the first bound is attained exactly when $\alpha$ does not exceed an explicit threshold. In a cycle of offers, an intermediary who observes the state chooses whether to expand delivery. The smallest equilibrium probability of investment, the distance from universal rejection, has a closed form for every payoff ratio and falls discontinuously when the ratio reaches one half. With automatic delivery, a uniform population and at least three experiments, recording how often offers could arrive, alongside choices, reduces the smallest inconsistent collection from $n$ experiments to two. The results restrict one class of Bayesian explanations; they do not identify unawareness and do not refute the Harsanyi framework.
+\end{abstract}
+
+\noindent\textbf{Keywords:} unawareness; Bayesian rationalizability; misspecification; information design; revealed preference.
+
+\noindent\textbf{JEL codes:} C72, D81, D82, D83.
+
+\section{Introduction}\label{sec:intro}
+A company declines an investment. Its engineers know that, once the contract is signed, a diagnostic will tell the operator how to run the equipment. Management has never conceived of such a test. A researcher who assumes that management knows about the diagnostic can still explain the rejection by giving management a low probability of favorable operating conditions. The difficulty arises when the same explanation must work for many offers.
+
+Consider $n$ offers arranged in a cycle. Each offer can arrive in two adjacent environments. A buyer who anticipates the diagnostic rejects offer $j$ only if the odds of environment $j$ against environment $j+1$ are low enough. Going once around the cycle, these requirements contradict each other. Removing one offer breaks the cycle: the remaining rejections can be explained, but only with extreme odds. When there are at least three offers, recording how often two adjacent offers could arrive reveals a contradiction without going around the cycle.
+
+Throughout, a \emph{Bayesian representation} of a set of experiments is one prior over states and one signal structure, held fixed across the experiments, under which every recorded choice is optimal. Explanations of different subsets of experiments may use different priors. We ask three questions. How much does consistency of every proper subset of experiments tell a researcher about the whole set? Can an intermediary hide an inconsistency by choosing whom to notify? Which missing observations make inconsistencies hard to see?
+
+\paragraph{Results.} (i) If each collection obtained by deleting one experiment has an explanation with correct beliefs about the diagnostic whose prior has largest-to-smallest probability ratio at most $K$, all $n$ experiments can be explained with a common reduction in perceived diagnostic accuracy of at most $D_K=(1-t)(K-1)/(n+K-2)$, and the bound is attained (Theorem~\ref{th:prior}). For large $n$ it is close to $(1-t)(K-1)/n$; with $K=n$ it equals $(1-t)/2$, so no bound of the form $C\log(K)/n$ holds. (ii) A lower bound $\alpha$ on the probability that the local explanations assign to receiving an offer gives a second bound $D_\alpha$ (Proposition~\ref{prop:exposure}). The largest reduction compatible with both restrictions is the value of a finite, nonconvex problem over at most $2^n$ patterns (Theorem~\ref{th:joint}); $D_K$ is attained exactly when $\alpha\le\alpha_0=\min\{1/[t(n+K-1)],(n+K-2)/[(1-t)(n+K-1)]\}$ (Theorem~\ref{th:boundary}). Above that level $D_K$ is not attained, and in the example of Section~\ref{sec:example} neither is the smaller of the two bounds; beyond this region we have no closed form, and the numerical brackets of Proposition~\ref{prop:grid} are computed in floating point. (iii) In the cycle with correct beliefs, the smallest largest probability of investment, the \emph{distance} from universal rejection, is $1/[n\sigma_{n-1}(r)]$ when offers are delivered automatically (Proposition~\ref{prop:passive}), where $r$ is a payoff ratio and $\sigma_{n-1}(r)=1+r+\dots+r^{n-2}$. If an intermediary who observes the state chooses between standard and expanded delivery, the distance is $1/(2nT)$ with $T$ given in closed form (Theorem~\ref{th:strategic} and Proposition~\ref{prop:chain}); it falls discontinuously at $r=1/2$. (iv) With $n\ge3$, recording how often offers could arrive in two adjacent experiments already contradicts every explanation (Proposition~\ref{prop:eligibility}).
+
+\paragraph{Scope.} Each experiment is a counterfactual applied to the same population, or an independent assignment of initially unexposed participants. Nobody needs to forget a diagnostic after learning of it. The prior and the pre-experiment signals of a joint explanation stay fixed across experiments; a known population distribution, repeated feedback or flexible utility can change the conclusions.
+
+\paragraph{Interpretation.} A violation rejects a particular class of Bayesian explanations. Universal rejection does not identify unawareness: it is also produced by pessimism, inattention or model error, and a buyer who attaches an arbitrary cost to investing always rejects. Nor do the results question the consistency of the Harsanyi framework on its own domain.
+
+Section~\ref{sec:lit} relates the paper to earlier work. Section~\ref{sec:model} sets out the model and proves the prior bound. Section~\ref{sec:joint} treats the joint restriction. Section~\ref{sec:cycle} studies the cycle with automatic and strategic delivery and with recorded eligibility. Section~\ref{sec:limits} collects the limits of the results, and Appendix~\ref{app:programs} describes the programs.
+
+\section{Relation to earlier work}\label{sec:lit}
+Harsanyi (1967, 1968) formalizes incomplete information with types and beliefs; Part III treats the case in which the beliefs derive from a common prior (consistency) and the case in which they do not. The restrictions studied here concern the stability of a model across interventions and the buyer's understanding of future information. They are additional requirements for an empirical interpretation, not objections to the framework.
+
+Dekel, Lipman and Rustichini (1998) show that standard state-space models satisfying a set of plausible epistemic axioms cannot represent nontrivial unawareness. Heifetz, Meier and Schipper (2006) construct generalized state spaces with multi-agent unawareness, and Heifetz, Meier and Schipper (2013) add probabilistic beliefs; there a common prior no longer rules out speculative trade, although common certainty of a strict preference to trade is still excluded. Piermont (2017) characterizes, through observable choice, a decision maker who is unaware of some options and knows it; such a decision maker is reluctant to commit to future choices, which uncertainty alone does not explain. Li (2008) and Schipper (2013) compare unawareness of an event with the belief that it has probability zero. In Schipper's model a decision maker is unaware of an event if and only if her choices reveal that both the event and its negation are null, which a zero-probability belief excludes. The observations here are only investment decisions, and they do not permit such a test. Li and Schipper (2025) test disclosure with unaware buyers in the laboratory. The present exercise starts from an explicit subjective decision problem and asks what an alternative model would have to change to explain its outcomes. It does not axiomatize an awareness operator.
+
+Bergemann and Morris (2016) show that the outcomes of a game under a given information structure and any additional signals are the Bayes correlated equilibria, defined by obedience inequalities. Bergemann, Brooks and Morris (2022) characterize joint predictions across games with a common information structure as Bayes correlated equilibria of a linked game, in which each player's obedience conditions on her whole vector of actions. We use their approach in the strategic model of Section~\ref{sec:strategic}: a signal may recommend a complete vector of decisions, one for each experiment, and obedience conditions on that entire vector. Giving the agent only one recommendation after observing the chosen experiment would change the information assumption.
+
+Rodrigues-Neto (2009) shows that posteriors are consistent with a common prior exactly when a set of cycle equations holds, and Hellwig (2013) shows that short cycles suffice under a richness condition on the partitions; Morris (1994), Samet (1998) and Feinberg (2000) characterize common priors by separation and no-trade conditions, Hellman and Samet (2012) show that common priors are topologically rare, and Hellman (2013) bounds disagreement under priors that are close but not common. In the application below, rejection gives inequalities on odds rather than equations. A positive solution of such a system exists exactly when the product of ratios around every directed cycle is at least one; after taking logarithms this is the classical feasibility condition for difference constraints (Shostak, 1981), and the same cycle structure underlies the revealed-preference test of Afriat (1967). The questions here are quantitative: the probability of investment, the perceived accuracy and the additional data that reveal violations. The argument using positive multipliers is elementary convex separation. The reduction of bounded likelihood ratios to binary patterns uses the vertices of the box $[1,K]^n$; staircase mechanisms in local differential privacy (Kairouz, Oh and Viswanath, 2016) rest on a related extreme-point structure. Here the likelihoods describe different explanations after omitting experiments, and their scales are free. Restrictions of this kind on prior mass ratios correspond to the density-ratio (interval) classes of priors of robust Bayesian analysis (DeRobertis and Hartigan, 1981).
+
+Hu, Li, Quah and Tang (2026) study rationalization when choices are imperfectly observed and, by duality, when budget sets are imprecisely observed. Here the missing variable is whether an offer was available; the identification problems of unobserved choice and consideration sets are studied by Manzini and Mariotti (2014), Masatlioglu, Nakajima and Ozbay (2012), Cattaneo, Ma, Masatlioglu and Suleymanov (2020), Barseghyan, Coughlin, Molinari and Teitelbaum (2021) and Abaluck and Adams-Prassl (2021). Shmaya and Yariv (2016) show that, without restrictions on how participants interpret an experiment, Bayesian updating rationalizes almost any behavior, and Caplin and Martin (2015) give a choice-based test of Bayesian expected utility maximization with private information. Esponda and Pouzo (2016) study agents with misspecified subjective models whose beliefs are the best fit, in Kullback--Leibler divergence, to the data generated by equilibrium play. We hold perceived accuracy fixed during an experiment; this is a static exercise and does not require the inaccurate beliefs to be long-run statistical best fits.
+
+\section{Model and the prior bound}\label{sec:model}
+\subsection{Systems, data and explanations}
+\begin{definition}[System]\label{def:system}
+A \emph{system} consists of a number $n\ge2$ of experiments, a finite nonempty set $\Theta$ of states, a safe return $t\in(0,1)$ and, for each experiment $j\in\{1,\dots,n\}$, a delivery probability $e_j:\Theta\to[0,1]$ and a gross return $u_j:\Theta\to[0,1]$.
+\end{definition}
+
+In experiment $j$ (also called regime $j$) a state $\theta$ is drawn, and an offer arrives with probability $e_j(\theta)$, independently of everything else given the state. Without an offer the buyer cannot invest. On receipt she either takes the safe return $t$ or invests. An investor must operate the project in one of $g\ge2$ modes; the right mode yields $u_j(\theta)$ and the others yield zero. A perfect diagnostic reveals the right mode after the investment and before the choice of mode. The observer records only whether investment occurs.
+
+\emph{The unaware buyer.} A buyer who has never conceived of the diagnostic expects to guess among $g$ equally likely modes, so her expected return from investing is at most $1/g$. Let $g>1/t$. She then never invests, and the data are: zero investment in every experiment. No agent errs about a state she can describe.
+
+\emph{The aware model with reduction $d$.} In the alternative model the buyer knows that a diagnostic exists and believes that it identifies the right mode with probability $1-d$, independently of the state. Her expected return from investing in state $\theta$ is $(1-d)u_j(\theta)$. We take $d\in[0,1-t]$: at $d=1-t$ the expected return is $tu_j(\theta)\le t$, so rejection is always optimal. Every such belief is consistent with a diagnostic the buyer can describe, for example one that names the right mode with probability $1-d$ and each wrong mode with probability $d/(g-1)$; following it is optimal because $1-d\ge t>1/g$.
+
+\begin{definition}[Explanation]\label{def:explanation}
+Let $J\subseteq\{1,\dots,n\}$ and $d\in[0,1-t]$. A \emph{Bayesian explanation} of the experiments in $J$ with reduction $d$ is a probability distribution on $\Theta\times\Sigma$, for a finite set $\Sigma$ of buyer signals, such that in every experiment $j\in J$ rejection on receipt is optimal for the aware buyer with reduction $d$ after every signal of positive probability. The distribution and the signals are the same in all experiments of $J$. Ties may be resolved in favor of rejection.
+\end{definition}
+
+Write, for every experiment $j$, the functions on $\Theta$
+\begin{equation}\label{eq:ab}
+b_j=e_ju_j,\qquad a_j=b_j-te_j,
+\end{equation}
+and $q\cdot f=\sum_\theta q(\theta)f(\theta)$ for a vector $q$ on $\Theta$.
+
+\begin{lemma}[Aggregation]\label{lem:aggregation}
+The experiments in $J$ have a Bayesian explanation with reduction $d$ if and only if there is a prior $q\in\Delta(\Theta)$ with $q\cdot(a_j-db_j)\le0$ for every $j\in J$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} After signal $s$ and receipt of an offer in experiment $j$, the posterior probability of $\theta$ is proportional to $q(\theta,s)e_j(\theta)$. The gain from investing over the safe return therefore has the sign of $\sum_\theta q(\theta,s)e_j(\theta)[(1-d)u_j(\theta)-t]=\sum_\theta q(\theta,s)(a_j-db_j)(\theta)$. If receipt has probability zero after $s$, this sum is zero and there is nothing to check.
+
+\emph{Step 2.} If rejection is optimal after every signal, each of these sums is at most zero; adding them over $s$ gives $q\cdot(a_j-db_j)\le0$ for the marginal $q$ of the distribution on $\Theta$. Conversely, a prior $q$ with these inequalities and a single uninformative signal is an explanation.
+\end{proof}
+
+The inequalities are written without normalizing by the probability of receipt, so experiments with zero delivery in some states need no special treatment.
+
+\begin{definition}[Required reduction; local explanations]\label{def:local}
+The \emph{required reduction} $d^*$ of a system is the smallest $d\in[0,1-t]$ for which all $n$ experiments have a Bayesian explanation with reduction $d$. A \emph{local explanation} for experiment $k$ is a prior $q^k$ with $q^k(\theta)>0$ for every $\theta$ and $q^k\cdot a_j\le0$ for every $j\ne k$, that is, a Bayesian explanation with correct beliefs about the diagnostic of all experiments except $k$. For $K\ge1$, the local explanations $(q^k)_{k=1}^n$ are \emph{$K$-regular} if $\max_\theta q^k(\theta)\le K\min_\theta q^k(\theta)$ for every $k$.
+\end{definition}
+
+The required reduction exists: the set of reductions with an explanation contains $1-t$, it is an interval because $b_j\ge0$ makes the inequalities of Lemma~\ref{lem:aggregation} weaker as $d$ grows, and it is closed because $\Delta(\Theta)$ is compact. Allowing a separate reduction $d_j\le d$ in each experiment gives the same smallest largest reduction, for the same reason. The prior of the joint explanation is unrestricted; it may give zero probability to some states. The ratio $K$ refers to the given finite set of states: splitting a state into several states changes the ratio, so the suprema below range over all finite state sets.
+
+\subsection{A sharp bound}
+\begin{theorem}[Prior regularity]\label{th:prior}
+Let $n\ge2$, $K\ge1$ and $t\in(0,1)$. Every system with $K$-regular local explanations satisfies
+\begin{equation}\label{eq:DK}
+d^*\le D_K:=\frac{(1-t)(K-1)}{n+K-2}.
+\end{equation}
+For every $n\ge2$, $K\ge1$ and $t\in(0,1)$, some system with $n$ states and $K$-regular local explanations has $d^*=D_K$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (separation).} Fix $d\in[0,1-t]$ and suppose that all $n$ experiments have no explanation with reduction $d$. Put $c_j=a_j-db_j$. By Lemma~\ref{lem:aggregation}, $\max_jq\cdot c_j>0$ for every $q\in\Delta(\Theta)$, and by compactness the minimum $v$ of this maximum over $q$ is positive. By the minimax theorem for the finite zero-sum game in which one player chooses a state and the other an experiment, there are weights $y\in\Delta_n$ (the simplex of $\R^n$) with $\sum_jy_jc_j(\theta)\ge v>0$ for every state $\theta$. With
+\[
+A(\theta)=\sum_jy_ja_j(\theta),\qquad B(\theta)=\sum_jy_jb_j(\theta),
+\]
+this says $A(\theta)>dB(\theta)\ge0$ at every state.
+
+\emph{Step 2 (local explanations).} Let $x^k(\theta)=q^k(\theta)/\min_{\theta'}q^k(\theta')$, so that $1\le x^k\le K$. Each local explanation gives $\sum_\theta x^k(\theta)a_j(\theta)\le0$ for $j\ne k$. Multiplying by $y_j$ and adding over $j\ne k$ gives $\sum_\theta x^k(\theta)[A(\theta)-y_ka_k(\theta)]\le0$, and adding over $k$,
+\begin{equation}\label{eq:sumlocal}
+\sum_\theta\sum_kx^k(\theta)\,[A(\theta)-y_ka_k(\theta)]\le0.
+\end{equation}
+
+\emph{Step 3 (a bound at each state).} Fix a state and drop $\theta$ from the notation. Put $c'_k=A-y_ka_k$, so $\sum_kc'_k=(n-1)A$. Since $x^k\ge1$ and $x^k-1\le K-1$,
+\[
+\sum_kx^kc'_k=\sum_kc'_k+\sum_k(x^k-1)c'_k\ge(n-1)A-(K-1)\sum_k(y_ka_k-A)_+ ,
+\]
+where $z_+=\max\{z,0\}$. Let $P=\sum_j(y_ja_j)_+$, so that $P\ge A$, and let $I$ be the set of $k$ with $y_ka_k>A$. If $I$ is empty, $\sum_k(y_ka_k-A)_+=0\le P-A$. Otherwise $\sum_{k\in I}(y_ka_k-A)\le P-|I|A\le P-A$, because the terms $y_ka_k$ with $k\in I$ are positive and $A>0$. In both cases
+\[
+\sum_kx^kc'_k\ge(n-1)A-(K-1)(P-A)=(n+K-2)A-(K-1)P.
+\]
+Finally $(y_ja_j)_+=y_je_j(u_j-t)_+\le(1-t)y_jb_j$, because $(u-t)_+\le(1-t)u$ for $u\in[0,1]$. Hence $P\le(1-t)B$ and
+\begin{equation}\label{eq:chain}
+\sum_kx^kc'_k\ge(n+K-2)A-(K-1)(1-t)B.
+\end{equation}
+
+\emph{Step 4 (conclusion).} Take $d=D_K$. By Step~1, $(n+K-2)A>(n+K-2)D_KB=(K-1)(1-t)B$ at every state, so the right side of \eqref{eq:chain} is positive at every state, and the left side of \eqref{eq:sumlocal} is positive. This contradicts \eqref{eq:sumlocal}. Hence all experiments have an explanation with reduction $D_K$, and $d^*\le D_K$.
+
+\emph{Step 5 (a system that attains the bound).} Put
+\[
+\beta=\frac{1-t}{t(n+K-2)},\qquad c=\min\{1,1/\beta\},\qquad \beta'=\min\{\beta,1\},
+\]
+so that $c,\beta'\in(0,1]$ and $c(1-t)=t(n+K-2)\beta'$ (check the cases $\beta\le1$ and $\beta>1$ separately). Let $\Theta=\{1,\dots,n\}$, $u_j(\theta)=\one[\theta=j]$, $e_j(j)=c$ and $e_j(\theta)=\beta'$ for $\theta\ne j$. For experiment $k$ let $q^k$ give weight $K$ to state $k$ and weight one to every other state, normalized; it is $K$-regular. For $j\ne k$, up to the normalizing factor, $q^k\cdot a_j=c(1-t)-t\beta'(n+K-2)=0$, so every retained inequality holds with equality. For a joint explanation with reduction $d$ and prior $q$, the inequality of experiment $j$ reads $(1-d-t)c\,q_j-t\beta'(1-q_j)\le0$. Adding over $j$ gives $(1-d-t)c\le t\beta'(n-1)$; dividing by $c$ and using $t\beta'/c=(1-t)/(n+K-2)$,
+\[
+d\ge1-t-\frac{(1-t)(n-1)}{n+K-2}=D_K .
+\]
+The uniform prior satisfies every inequality with equality at $d=D_K$, so $d^*=D_K$. When $t(n+K-1)\ge1$, $\beta\le1$ and delivery is certain in the own state.
+\end{proof}
+
+\begin{corollary}\label{cor:implication}
+Let $t\in(0,1)$. \textup{(a)} If $K=n$, the bound $D_n=(1-t)/2$ is attained. Hence, for every constant $C$, the inequality $d^*\le C\log(K)/n$ fails for some system with $K$-regular local explanations once $n$ is large. \textup{(b)} If a system with $K$-regular local explanations has $d^*\ge d_0$, where $0<d_0<1-t$, then
+\[
+K\ge1+\frac{(n-1)d_0}{1-t-d_0}.
+\]
+\end{corollary}
+\begin{proof}
+(a) $D_n=(1-t)(n-1)/(2n-2)=(1-t)/2$, attained by Theorem~\ref{th:prior}. For fixed $C$, $C\log(n)/n<(1-t)/2$ for large $n$. (b) By Theorem~\ref{th:prior}, $d_0\le(1-t)(K-1)/(n+K-2)$, that is, $(K-1)(1-t-d_0)\ge(n-1)d_0$.
+\end{proof}
+For example, with $t=0.4$ and $d_0=0.3$ the ratio must be at least $n$. Thus a large required reduction in a large system forces the local explanations to place very different probabilities on some states.
+
+\subsection{Subjective exposure}\label{sec:exposure}
+The \emph{exposure} of a local explanation $q^k$ in experiment $j$ is $q^k\cdot e_j$, the probability of receiving an offer under $q^k$. For $\alpha\in(0,1]$ the local explanations are \emph{$\alpha$-exposed} if $q^k\cdot e_j\ge\alpha$ for all $j\ne k$. Let $\cD(n,K,\alpha,t)$ be the supremum of $d^*$ over all systems (with any finite state set) with $n$ experiments and safe return $t$ whose local explanations are $K$-regular and $\alpha$-exposed.
+
+\begin{proposition}[Exposure bound]\label{prop:exposure}
+Every system with $\alpha$-exposed local explanations satisfies $d^*\le D_\alpha:=(1-t)/[1+(n-1)t\alpha]$. Hence $\cD(n,K,\alpha,t)\le\min\{D_K,D_\alpha\}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} Let $\bar q=\frac1n\sum_kq^k$ and fix an experiment $j$ and $d\in[0,1-t]$. For $k\ne j$, the local inequality $q^k\cdot b_j\le t\,q^k\cdot e_j$ gives
+\[
+q^k\cdot\bigl((1-d)b_j-te_j\bigr)\le(1-d)t\,q^k\cdot e_j-t\,q^k\cdot e_j=-dt\,q^k\cdot e_j\le-dt\alpha.
+\]
+
+\emph{Step 2.} For $k=j$, $b_j\le e_j$ gives $q^j\cdot((1-d)b_j-te_j)\le(1-d-t)\,q^j\cdot e_j\le1-d-t$.
+
+\emph{Step 3.} Averaging, $\bar q\cdot(a_j-db_j)\le\frac1n[(1-d-t)-(n-1)dt\alpha]$, which is at most zero when $d\ge D_\alpha$. So $\bar q$ explains all experiments with reduction $D_\alpha\le1-t$, and $d^*\le D_\alpha$. The second claim combines this with Theorem~\ref{th:prior}.
+\end{proof}
+
+Exposure is a property of the subjective local explanations, not of the population. A high frequency of offers in the population does not imply it: in the cycle of Section~\ref{sec:cycle}, every local explanation has exposure at most $r^{n-2}(1+r)$ in one experiment (Remark~\ref{rem:cycleexposure}), however often offers arrive.
+
+\section{Joint exposure and prior regularity}\label{sec:joint}
+We first reduce the supremum over all finite state sets to a finite problem, and then identify the exact region in which the prior bound is attained. Throughout this section $K>1$ and $\alpha\in(0,1]$; for $K=1$ all local priors are uniform and $\cD=D_1=0$ by Theorem~\ref{th:prior}.
+
+A \emph{pattern} is a subset $S\subseteq\{1,\dots,n\}$; its weight vector is $x_S\in\R^n$ with $x_{Sk}=1+(K-1)\one[k\in S]$. The $2^n$ weight vectors are the corners of the cube $[1,K]^n$.
+
+\begin{definition}[Pattern problem]\label{def:pattern}
+A number $d\in[0,1-t]$ is \emph{pattern-feasible} if there are weights $y\in\Delta_n$, pattern masses $\mu_S\ge0$ with $\sum_S\mu_S=1$, and numbers $0\le\bb_{Sj}\le\eb_{Sj}\le\mu_S$ (an aggregated return and an aggregated delivery for each pattern $S$ and experiment $j$) such that
+\begin{align}
+\textstyle\sum_Sx_{Sk}(\bb_{Sj}-t\eb_{Sj})&\le0 &&\text{for all } j\ne k,\label{eq:local}\\
+\textstyle\sum_Sx_{Sk}(\eb_{Sj}-\alpha\mu_S)&\ge0 &&\text{for all } j\ne k,\label{eq:exposure}\\
+\textstyle\sum_jy_j[(1-d)\bb_{Sj}-t\eb_{Sj}]&\ge0 &&\text{for all } S.\label{eq:sep}
+\end{align}
+\end{definition}
+
+For fixed $d$ and $y$ these are linear constraints; jointly in $(d,y)$ and the other variables they are not. The set of pattern-feasible $d$ contains $0$ (take $\eb_{Sj}=\mu_S$ and $\bb_{Sj}=t\mu_S$), it is an interval because the left side of \eqref{eq:sep} decreases in $d$, and it is closed because all variables lie in a compact set and the constraints are continuous. Let $\bar d$ be its largest element.
+
+\begin{theorem}[Finite joint frontier]\label{th:joint}
+For $K>1$ and $\alpha\in(0,1]$, $\cD(n,K,\alpha,t)=\bar d$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (from a system to patterns: $\cD\le\bar d$).} Take a system with $K$-regular, $\alpha$-exposed local explanations and $d^*>0$, and let $0\le d<d^*$. By Step~1 of the proof of Theorem~\ref{th:prior} there is $y\in\Delta_n$ with $\sum_jy_j[(1-d)b_j-te_j](\theta)>0$ at every state. Let $x^k(\theta)=q^k(\theta)/\min q^k\in[1,K]$ and $\rho_k(\theta)=(x^k(\theta)-1)/(K-1)\in[0,1]$, and put
+\[
+\lambda_S(\theta)=\prod_{k\in S}\rho_k(\theta)\prod_{k\notin S}(1-\rho_k(\theta)).
+\]
+These are nonnegative, sum to one over $S$, and satisfy $\sum_S\lambda_S(\theta)x_{Sk}=1+(K-1)\rho_k(\theta)=x^k(\theta)$. Define
+\[
+\mu_S=\frac1{|\Theta|}\sum_\theta\lambda_S(\theta),\quad \eb_{Sj}=\frac1{|\Theta|}\sum_\theta\lambda_S(\theta)e_j(\theta),\quad \bb_{Sj}=\frac1{|\Theta|}\sum_\theta\lambda_S(\theta)b_j(\theta).
+\]
+Then $0\le\bb_{Sj}\le\eb_{Sj}\le\mu_S$ and $\sum_S\mu_S=1$. For every $j,k$, $\sum_Sx_{Sk}(\bb_{Sj}-t\eb_{Sj})=\frac1{|\Theta|}\sum_\theta x^k(\theta)a_j(\theta)$, which is a positive multiple of $q^k\cdot a_j$; so \eqref{eq:local} holds. In the same way $\sum_Sx_{Sk}(\eb_{Sj}-\alpha\mu_S)$ is a positive multiple of $q^k\cdot e_j-\alpha$, so \eqref{eq:exposure} holds. Finally the left side of \eqref{eq:sep} equals $\frac1{|\Theta|}\sum_\theta\lambda_S(\theta)\sum_jy_j[(1-d)b_j-te_j](\theta)\ge0$. So every $d<d^*$ is pattern-feasible; since the set of pattern-feasible numbers is closed, $d^*\le\bar d$. Taking the supremum over systems gives $\cD\le\bar d$.
+
+For the converse, suppose $\bar d>0$ (otherwise there is nothing to prove), fix a solution of the pattern problem at $d=\bar d$, and fix $0<d'<\bar d$. We construct a system with $K$-regular, $\alpha$-exposed local explanations and $d^*>d'$.
+
+\emph{Step 2 (all weights are positive).} Suppose $y_k=0$ for some $k$. Multiply \eqref{eq:sep} by $x_{Sk}$ and add over $S$: $\sum_{j\ne k}y_j\sum_Sx_{Sk}[(1-\bar d)\bb_{Sj}-t\eb_{Sj}]\ge0$. For each $j\ne k$, \eqref{eq:local} gives $\sum_Sx_{Sk}\bb_{Sj}\le t\sum_Sx_{Sk}\eb_{Sj}$, so the inner sum is at most $-\bar dt\sum_Sx_{Sk}\eb_{Sj}$, which by \eqref{eq:exposure} is at most $-\bar dt\alpha\sum_Sx_{Sk}\mu_S\le-\bar dt\alpha<0$. Since the $y_j$ with $j\ne k$ sum to one, the left side is negative, a contradiction. So $y_j>0$ for every $j$.
+
+\emph{Step 3 (removing patterns without delivery).} Call a pattern \emph{active} if $\eb_{Sj}>0$ for some $j$. An inactive pattern has $\eb_{Sj}=\bb_{Sj}=0$ for all $j$; it contributes nothing to \eqref{eq:local} and \eqref{eq:sep} and a nonpositive amount to \eqref{eq:exposure}. Delete the inactive patterns and divide the remaining masses and aggregates by their total mass; the constraints still hold. (Some pattern is active, since otherwise \eqref{eq:exposure} would fail.) Now every pattern has $\mu_S>0$, and at every pattern $(1-\bar d)\sum_jy_j\bb_{Sj}\ge t\sum_jy_j\eb_{Sj}>0$ because all $y_j>0$. Hence for $d'<\bar d$,
+\[
+\textstyle\sum_jy_j[(1-d')\bb_{Sj}-t\eb_{Sj}]=\sum_jy_j[(1-\bar d)\bb_{Sj}-t\eb_{Sj}]+(\bar d-d')\sum_jy_j\bb_{Sj}>0\quad\text{for every }S.
+\]
+
+\emph{Step 4 (strict local constraints).} For each pattern let $\hat e_{Sj}=\eb_{Sj}/\mu_S$ and $\hat b_{Sj}=\bb_{Sj}/\mu_S$, so $0\le\hat b_{Sj}\le\hat e_{Sj}\le1$. For $\epsilon\in(0,1)$ replace them by $\hat e^\epsilon_{Sj}=(1-\epsilon)\hat e_{Sj}+\epsilon$ and $\hat b^\epsilon_{Sj}=(1-\epsilon)\hat b_{Sj}$. Then:
+(i) $\sum_S\mu_Sx_{Sk}(\hat b^\epsilon_{Sj}-t\hat e^\epsilon_{Sj})=(1-\epsilon)\sum_Sx_{Sk}(\bb_{Sj}-t\eb_{Sj})-\epsilon t\sum_S\mu_Sx_{Sk}\le-\epsilon t<0$.
+(ii) If $\alpha<1$, $\sum_S\mu_Sx_{Sk}(\hat e^\epsilon_{Sj}-\alpha)=(1-\epsilon)\sum_Sx_{Sk}(\eb_{Sj}-\alpha\mu_S)+\epsilon(1-\alpha)\sum_S\mu_Sx_{Sk}\ge\epsilon(1-\alpha)>0$. If $\alpha=1$, \eqref{eq:exposure} together with $\eb_{Sj}\le\mu_S$ and $x_{Sk}>0$ forces $\eb_{Sj}=\mu_S$ for every $S$ and $j$ (for each $j$ choose some $k\ne j$), so $\hat e^\epsilon_{Sj}=\hat e_{Sj}=1$ and every exposure equals one whatever the masses.
+(iii) By Step~3 and continuity, $\sum_jy_j[(1-d')\hat b^\epsilon_{Sj}-t\hat e^\epsilon_{Sj}]>0$ for every $S$ once $\epsilon$ is small, since there are finitely many patterns. Fix such an $\epsilon$.
+
+\emph{Step 5 (rational masses and replication).} The strict inequalities in (i) and (ii) are continuous in the masses. Hence there are positive rational masses $\mu'_S=c_S/R$, with integers $c_S\ge1$ and $R=\sum_Sc_S$, close enough to $\mu_S$ that (i) and, if $\alpha<1$, (ii) still hold with $\mu'$ in place of $\mu$. Build a system whose states are the pairs $(S,i)$ with $S$ an active pattern and $i=1,\dots,c_S$. In each state $(S,i)$ let $e_j(S,i)=\hat e^\epsilon_{Sj}$ and $u_j(S,i)=\hat b^\epsilon_{Sj}/\hat e^\epsilon_{Sj}\in[0,1]$ (note $\hat e^\epsilon_{Sj}\ge\epsilon$ if $\alpha<1$ and $=1$ if $\alpha=1$). For experiment $k$ let $q^k(S,i)$ be proportional to $x_{Sk}$. Then:
+(a) each $q^k$ is positive and its largest-to-smallest ratio is at most $K$;
+(b) for $j\ne k$, $q^k\cdot a_j$ is a positive multiple of $\sum_S\mu'_Sx_{Sk}(\hat b^\epsilon_{Sj}-t\hat e^\epsilon_{Sj})<0$;
+(c) for $j\ne k$, $q^k\cdot e_j-\alpha$ is a positive multiple of $\sum_S\mu'_Sx_{Sk}(\hat e^\epsilon_{Sj}-\alpha)$, which is positive if $\alpha<1$ and zero if $\alpha=1$;
+(d) at every state $(S,i)$, $\sum_jy_j(a_j-d'b_j)(S,i)=\sum_jy_j[(1-d')\hat b^\epsilon_{Sj}-t\hat e^\epsilon_{Sj}]>0$.
+By (d), every prior $q$ gives $\sum_jy_j\,q\cdot(a_j-d'b_j)>0$, so some experiment has $q\cdot(a_j-d'b_j)>0$; by Lemma~\ref{lem:aggregation} there is no explanation with reduction $d'$, and $d^*>d'$. By (a)--(c) the system is admissible.
+
+\emph{Step 6 (conclusion).} Steps~2--5 give $\cD\ge d'$ for every $d'<\bar d$, so $\cD\ge\bar d$. With Step~1, $\cD=\bar d$.
+\end{proof}
+
+The supremum $\cD$ need not be attained by a single finite system; we do not claim either way. The number of states in Step~5 depends on the denominators of the rational masses and is not bounded by the number of patterns.
+
+\begin{theorem}[Boundary of sharpness]\label{th:boundary}
+Let $n\ge2$, $K>1$, $t\in(0,1)$ and $\alpha\in(0,1]$, and put
+\begin{equation}\label{eq:alpha0}
+\alpha_0=\min\Bigl\{\frac1{t(n+K-1)},\ \frac{n+K-2}{(1-t)(n+K-1)}\Bigr\}.
+\end{equation}
+Then $\cD(n,K,\alpha,t)=D_K$ if and only if $\alpha\le\alpha_0$. If $t(n+K-1)\ge1$, then $\alpha_0=1/[t(n+K-1)]$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (sufficiency).} In the system of Step~5 of the proof of Theorem~\ref{th:prior}, for $j\ne k$, $q^k\cdot e_j=[c+\beta'(n+K-2)]/(n+K-1)$. If $\beta\le1$ this is $[1+(1-t)/t]/(n+K-1)=1/[t(n+K-1)]$; if $\beta>1$ it is $[t(n+K-2)/(1-t)+n+K-2]/(n+K-1)=(n+K-2)/[(1-t)(n+K-1)]$. In both cases it equals $\alpha_0$, because $\beta\le1$ is equivalent to $1/[t(n+K-1)]\le(n+K-2)/[(1-t)(n+K-1)]$. So for $\alpha\le\alpha_0$ this system is admissible and $\cD\ge D_K$; with Proposition~\ref{prop:exposure}, $\cD=D_K$.
+
+For necessity suppose $\cD=D_K$. By Theorem~\ref{th:joint}, $D_K$ is pattern-feasible. Fix a solution at $d=D_K>0$. By Steps~2 and~3 of the proof of Theorem~\ref{th:joint} we may assume all $y_j>0$ and all patterns active with $\mu_S>0$; the masses still sum to one.
+
+\emph{Step 2 (the chain of Theorem~\ref{th:prior} for each pattern).} For a pattern $S$ write $a_j=\bb_{Sj}-t\eb_{Sj}$, $b_j=\bb_{Sj}$, $A=\sum_jy_ja_j$, $B=\sum_jy_jb_j$ and $P=\sum_j(y_ja_j)_+$. Constraint \eqref{eq:sep} at $d=D_K$ says $A\ge D_KB$, and $B>0$ by Step~3 of that proof, so $A>0$. Since $\eb_{Sj}\ge\bb_{Sj}$, $(a_j)_+\le(1-t)b_j$. Step~3 of the proof of Theorem~\ref{th:prior} applies verbatim with the weights $x_{Sk}$ in place of $x^k(\theta)$ and gives, for every pattern,
+\begin{equation}\label{eq:patternchain}
+\begin{aligned}
+\sum_kx_{Sk}(A-y_ka_k)&\ge(n-1)A-(K-1)\sum_k(y_ka_k-A)_+\ge(n+K-2)A-(K-1)P\\
+&\ge(n+K-2)A-(K-1)(1-t)B\ge0,
+\end{aligned}
+\end{equation}
+the last inequality by $A\ge D_KB$. On the other hand, multiplying \eqref{eq:local} by $y_j$ and adding over $j\ne k$ and then over $k$ shows that the sum of the left side of \eqref{eq:patternchain} over $S$ is at most zero.
+
+\emph{Step 3 (everything binds).} Hence every inequality in \eqref{eq:patternchain} holds with equality at every pattern, and every constraint \eqref{eq:local} holds with equality (they are combined with positive multipliers $y_j$). Fix a pattern. Equality in the last two steps gives $P=(1-t)B$ and $A=D_KB$, so $P-A=(1-t-D_K)B>0$, as $D_K<1-t$. Equality in the middle step means $\sum_k(y_ka_k-A)_+=P-A>0$; by the argument in Step~3 of the proof of Theorem~\ref{th:prior} this requires that the set $I$ of indices with $y_ka_k>A$ contains every index with $y_ka_k>0$ and that $|I|=1$. So exactly one index $h$ has $y_ha_h>0$, and $y_ja_j\le0$ for $j\ne h$. Equality in the first step means $\sum_k(x_{Sk}-1)(A-y_ka_k)=-(K-1)(y_ha_h-A)$; since $A-y_ka_k\ge A>0$ for $k\ne h$, this forces $x_{Sh}=K$ and $x_{Sk}=1$ for $k\ne h$, that is, $S=\{h\}$. Equality in $P=(1-t)B$ means $(a_j)_+=(1-t)b_j$ for every $j$: for $j=h$ this gives $\bb_{Sh}=\eb_{Sh}$, and for $j\ne h$ it gives $\bb_{Sj}=0$.
+
+\emph{Step 4 (two inequalities for each pair).} So every pattern is a singleton $\{h\}$, with returns only in experiment $h$. Write $\mu_j$ for the mass of the pattern $\{j\}$ (zero if it does not occur), $G_j=\bb_{\{j\}j}=\eb_{\{j\}j}\le\mu_j$ for its aggregated return in experiment $j$, and $W_k=\sum_Sx_{Sk}\mu_S=1+(K-1)\mu_k$. Fix $j\ne k$. Constraint \eqref{eq:local} holds with equality, the only pattern with $\bb_{Sj}>0$ is $\{j\}$, and $x_{\{j\}k}=1$, so $t\sum_Sx_{Sk}\eb_{Sj}=G_j$. With \eqref{eq:exposure} this gives $\alpha W_k\le G_j/t\le\mu_j/t$. Separating the pattern $\{j\}$ and using $\eb_{Sj}\le\mu_S$ for the others,
+\[
+\frac{(1-t)G_j}t=\sum_{S\ne\{j\}}x_{Sk}\eb_{Sj}\le\sum_{S\ne\{j\}}x_{Sk}\mu_S=W_k-\mu_j,
+\]
+so $\alpha W_k\le G_j/t\le(W_k-\mu_j)/(1-t)$. With $\rho_{jk}=\mu_j/W_k\in[0,1]$ and $g(\rho)=\min\{\rho/t,(1-\rho)/(1-t)\}$, both inequalities together say $\alpha\le g(\rho_{jk})$.
+
+\emph{Step 5 (choosing a pair).} Put $\bar\rho=1/(n+K-1)$, so that $g(\bar\rho)=\alpha_0$ by \eqref{eq:alpha0}. Adding $\mu_j$ over the $n(n-1)$ ordered pairs $(j,k)$ with $j\ne k$ gives $(n-1)\sum_j\mu_j=n-1$, and adding $\bar\rho W_k$ gives $\bar\rho(n-1)\sum_kW_k=\bar\rho(n-1)(n+K-1)=n-1$. Hence $\rho_{jk}\le\bar\rho$ for some pair and $\rho_{jk}\ge\bar\rho$ for some pair. The function $g$ increases on $[0,t]$ and decreases on $[t,1]$. If $\bar\rho\le t$, a pair with $\rho_{jk}\le\bar\rho$ gives $\alpha\le g(\rho_{jk})\le g(\bar\rho)$; if $\bar\rho>t$, a pair with $\rho_{jk}\ge\bar\rho$ does the same. So $\alpha\le\alpha_0$.
+\end{proof}
+
+\subsection{The two simple bounds do not suffice}\label{sec:example}
+Let $n=3$, $K=2$, $t=0.4$ and $\alpha=1$. Then $D_K=0.2$, $D_\alpha=0.6/1.8=1/3$ and, since $t(n+K-1)=1.6\ge1$, $\alpha_0=0.625$. As $\alpha>\alpha_0$, Theorem~\ref{th:boundary} gives $\cD<0.2=\min\{D_K,D_\alpha\}$. A lower bound of $1/7$ comes from three states with certain delivery in every experiment and gross return $u_j(\theta)=1$ if $\theta=j$ and $0.2$ otherwise. The local explanation for $k$ with weights $2$ on state $k$ and $1$ on the others (normalized) gives, for $j\ne k$, mean return $(1+0.2\cdot3)/4=0.4=t$; it is $2$-regular and has exposure one. A joint explanation with prior $q$ and reduction $d$ needs $(1-d)(0.2+0.8q_j)\le0.4$ for every $j$; as $\max_jq_j\ge1/3$, this requires $1-d\le0.4/(1.4/3)=6/7$, and the uniform prior attains it. So $1/7\le\cD(3,2,1,0.4)<0.2$. The value of $\cD$ in this example is not known; the grid brackets below found no lower bound above $1/7$.
+
+\subsection{Computing the joint frontier}\label{sec:grid}
+For an integer $M\ge1$ let $Y_M$ be the set of $y\in\Delta_n$ whose coordinates are multiples of $1/M$. Since the pattern problem is unchanged when experiments are relabelled together with the patterns, it suffices to consider $y$ with nondecreasing coordinates. Let $\ell_M$ be the largest $d\in[0,1-t]$ such that the pattern problem has a solution with some $y\in Y_M$, and let $\upsilon_M$ be the largest $d\in[0,1-t]$ such that, for some $y\in Y_M$, the pattern problem has a solution after the right side of \eqref{eq:sep} is replaced by $-n\mu_S/M$. (Both maxima exist: $Y_M$ is finite and each feasible set is closed.)
+
+\begin{proposition}[Grid brackets]\label{prop:grid}
+For every $M\ge1$, $\ell_M\le\cD\le\upsilon_M$, and $\ell_M\le\ell_{kM}$ for every integer $k\ge1$. As $M\to\infty$, $\ell_M\to\cD$ and $\upsilon_M\to\cD$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1 (lower bracket).} A solution with $y\in Y_M$ at $d$ shows that $d$ is pattern-feasible, so $\ell_M\le\bar d=\cD$ by Theorem~\ref{th:joint}. As $Y_M\subseteq Y_{kM}$, $\ell_M\le\ell_{kM}$.
+
+\emph{Step 2 (upper bracket).} Let $y$ be the weights of a solution at $d=\cD$. Round $y$ to some $y'\in Y_M$ with $|y'_j-y_j|\le1/M$ for every $j$ (round each $My_j$ down and then add one to the coordinates with the largest remainders until the sum is $M$). The coefficient $(1-d)\bb_{Sj}-t\eb_{Sj}$ lies in $[-\mu_S,\mu_S]$, so the left side of \eqref{eq:sep} changes by at most $n\mu_S/M$. Thus $y'$ solves the relaxed problem at $\cD$, and $\cD\le\upsilon_M$.
+
+\emph{Step 3 (convergence from below).} Suppose $\cD>0$ and let $0<d'<\cD$. Take the solution at $\cD$ after Steps~2 and~3 of the proof of Theorem~\ref{th:joint}: all patterns are active and \eqref{eq:sep} holds strictly at $d'$ for every pattern. The constraints \eqref{eq:local} and \eqref{eq:exposure} do not involve $y$, and the finitely many strict inequalities \eqref{eq:sep} survive a small change of $y$. Since every point of $\Delta_n$ is within $1/M$ of $Y_M$ in each coordinate, $\ell_M\ge d'$ for all large $M$.
+
+\emph{Step 4 (convergence from above).} Suppose $\upsilon_M\ge\hat d>\cD$ for infinitely many $M$. The corresponding solutions of the relaxed problems at $\hat d$ lie in a compact set; a convergent subsequence has a limit that solves the pattern problem at $\hat d$, because the relaxation $n\mu_S/M$ tends to zero. This contradicts $\hat d>\cD$.
+\end{proof}
+
+The program \texttt{joint\_brackets.py} computes $\ell_M$ and $\min\{\upsilon_M,D_K,D_\alpha\}$ by bisection on $[0,\min\{D_K,D_\alpha\}]$ with floating-point linear programs; the printed brackets carry solver tolerances and are not rigorous certificates. For the example of Section~\ref{sec:example} it gives $\ell_M=0.14285$ for $M=24$ (bisection error $10^{-5}$), in agreement with the lower bound $1/7$, while the upper end it reports, $\min\{\upsilon_M,D_K,D_\alpha\}$, which bounds $\cD$ from above by Propositions~\ref{prop:exposure} and~\ref{prop:grid}, equals $0.2$ for $M=6$, $24$ and $60$: $\upsilon_M$ itself exceeds $0.2$ at these meshes (for example, $\eb_{Sj}=\mu_S$ and $\bb_{Sj}=t\mu_S$ solve the relaxed problem at every $d\le\min\{1-t,n/(Mt)\}$, which is $0.3125$ for $M=24$). The upper bracket converges slowly and, at these meshes, adds nothing to Theorem~\ref{th:boundary}. For $\alpha=0.5\le\alpha_0$ the brackets at $M=24$ are $[0.19999,0.2]$, consistent with $\cD=0.2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{frontiers.pdf}
+\caption{Panel A: the bound $D_K=(1-t)(K-1)/(n+K-2)$ of Theorem~\ref{th:prior} for $t=0.4$ and $K=2,10,50$; it is attained (Theorem~\ref{th:prior}) and, if exposure is not restricted, equals the supremum of the required reduction. Panel B: the cycle of Section~\ref{sec:cycle} with $n=5$; normalized distance from universal rejection under passive delivery, $n\Vp=1/\sigma_4(r)$ (Proposition~\ref{prop:passive}), and under strategic delivery, $n\Vs=1/(2T)$ (Theorem~\ref{th:strategic} and Proposition~\ref{prop:chain}), against the payoff ratio $r$. At $r=1/2$ the open marker is the limit from the left, $2/11$, and the filled marker the value, $4/23$; the inset enlarges $0.44\le r\le0.56$. The kink near $r=0.2718$, the root of $2r+4r^2+8r^3=1$, is where the budget $\sum_i\zeta_i\le1$ of Theorem~\ref{th:strategic} begins to bind (Proposition~\ref{prop:chain}).}
+\label{fig:frontiers}
+\end{figure}
+
+\section{A cycle of offers}\label{sec:cycle}
+\subsection{The cycle}
+There are $n\ge2$ states and $n$ experiments, both indexed by $\{1,\dots,n\}$ modulo $n$. Experiment $j$ delivers an offer with certainty in states $j$ and $j+1$ and never otherwise; the buyer does not learn which of the two states holds. The gross return is $1$ in state $j$ (the \emph{high} state of experiment $j$) and $L$ in state $j+1$ (its \emph{low} state), with
+\begin{equation}\label{eq:Lt}
+0\le L<t<\tfrac{1+L}2,\qquad r=\frac{t-L}{1-t}\in(0,1),\qquad \sigma_k(r)=\sum_{i=0}^{k-1}r^i\ \ (\sigma_0=0).
+\end{equation}
+By Lemma~\ref{lem:aggregation} with $d=0$, rejection in experiment $j$ under a prior $q$ means $q_j(1-t)+q_{j+1}(L-t)\le0$, that is,
+\begin{equation}\label{eq:cycleineq}
+q_j\le r\,q_{j+1}.
+\end{equation}
+
+\begin{proposition}[The cycle]\label{prop:cycle}
+In the cycle:
+\textup{(a)} all $n$ experiments have no explanation with $d=0$; for every $k$, the other $n-1$ experiments have a local explanation, and the smallest largest-to-smallest ratio among local explanations for $k$ is $r^{-(n-1)}$;
+\textup{(b)} the required reduction is $d^*=1-2t/(1+L)$, also when the reduction may differ across experiments;
+\textup{(c)} if the local explanations are $K$-regular, then $d^*\le(1-t)\log(K)/[2t(n-1)]$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1 (a).} Applying \eqref{eq:cycleineq} around the cycle gives $q_j\le r^nq_j$, so $q_j=0$ for every $j$, which is impossible for a prior. Without experiment $k$, the inequalities \eqref{eq:cycleineq} for $j=k+1,\dots,k-1$ form a path and give $q_{k+i}\le r^{n-i}q_k$ for $i=1,\dots,n-1$. In particular $q_{k+1}\le r^{n-1}q_k$, so every local explanation has ratio at least $r^{-(n-1)}$. The prior with $q_{k+i}$ proportional to $\gamma^{n-i}$ ($i=1,\dots,n$, so $q_k\propto1$), for any $0<\gamma\le r$, satisfies all inequalities except the one of experiment $k$, and for $\gamma=r$ its ratio is $r^{-(n-1)}$.
+
+\emph{Step 2 (b).} With reduction $d<1-t$, rejection in experiment $j$ means $q_j\le r(d)q_{j+1}$ with $r(d)=[t-(1-d)L]/(1-d-t)$, which increases in $d$. Around the cycle this requires $r(d)\ge1$ (otherwise all $q_j$ vanish as in Step~1), that is, $2t\ge(1-d)(1+L)$, or $d\ge1-2t/(1+L)$; at equality the uniform prior works. The threshold lies in $(0,1-t)$ by \eqref{eq:Lt}. With separate reductions $d_j\le d$, each $r(d_j)\le r(d)$, so the same threshold applies to the largest reduction.
+
+\emph{Step 3 (c).} $K$-regularity and (a) give $r^{-(n-1)}\le K$, so $1-r\le-\log r\le\log(K)/(n-1)$. Writing $L=t-r(1-t)$, $d^*=(1+L-2t)/(1+L)=(1-t)(1-r)/[1+t-r(1-t)]$, and the denominator is at least $2t$. Hence $d^*\le(1-t)(1-r)/(2t)\le(1-t)\log(K)/[2t(n-1)]$.
+\end{proof}
+
+Part (c) shows that for the cycle the required reduction is at most of order $\log(K)/n$; Corollary~\ref{cor:implication} shows that this does not extend to general systems. Step~1 is an instance of a classical criterion: a set of constraints $q_i\le\rho_{ij}q_j$ with positive $\rho_{ij}$, one for each arc $(i,j)$ of a directed graph, has a solution with $q>0$ if and only if the product of the $\rho_{ij}$ along every directed cycle is at least one; after taking logarithms this is the feasibility condition for difference constraints (Shostak, 1981; compare Afriat, 1967). Necessity follows by multiplying around a cycle. For sufficiency, let $\phi(i)$ be the smallest total of $\log\rho$ over directed paths starting at $i$ (the empty path included); it is finite because no cycle has a negative total, and $\phi(i)\le\log\rho_{ij}+\phi(j)$, so $q_i=e^{\phi(i)}$ works.
+
+\begin{remark}\label{rem:cycleexposure}
+By Step~1, every local explanation for $k$ has $q_{k+1}\le r^{n-1}$ and $q_{k+2}\le r^{n-2}$, so its exposure in experiment $k+1$ is at most $r^{n-2}(1+r)$ (for $n\ge3$). A uniform population would receive offers in every experiment with frequency $2/n$.
+\end{remark}
+
+\subsection{Two benchmarks}
+Section~\ref{sec:model} asked how much the perceived accuracy must be reduced to reproduce zero investment exactly. The rest of the paper fixes correct beliefs about the diagnostic ($d=0$) and asks how close equilibrium behavior can come to zero investment. The first quantity is a probability of correct operation; the second is a total variation distance between distributions of observed choices. They answer different questions and are not compared. All ties may be resolved either way.
+
+\subsection{Passive delivery}\label{sec:passive}
+The population is described by a common prior over states and finite buyer signals, fixed across experiments. A \emph{plan} is a vector $\omega\in\{0,1\}^n$ listing, for each experiment, whether the buyer invests ($\omega_j=1$) or rejects on receipt; a buyer's strategy assigns a plan to each signal (randomization can be folded into the signal, since only the distribution of choices within each experiment matters). An index $j$ with $\omega_j=1$ is \emph{marked}. For a plan $\omega$ let $q^\omega_\theta$ be the joint probability of the plan and the state $\theta$. The \emph{distance from universal rejection} $\Vp$ is the smallest, over priors, signal structures and optimal buyer strategies, of the largest probability of investment across experiments; it equals the largest total variation distance between the observed distribution of choices and the distribution with no investment.
+
+Aggregating over the signals that lead to a plan, as in Lemma~\ref{lem:aggregation}, optimality implies
+\begin{equation}\label{eq:passiveob}
+q^\omega_j\le r\,q^\omega_{j+1}\ \text{ if }\omega_j=0,\qquad q^\omega_j\ge r\,q^\omega_{j+1}\ \text{ if }\omega_j=1,
+\end{equation}
+and the probability of investment in experiment $j$ is $\sum_{\omega:\omega_j=1}(q^\omega_j+q^\omega_{j+1})$.
+
+For a plan with at least one marked index, the \emph{run} of a marked index $j$ is the list of states $j,j-1,j-2,\dots$ read backward from $j$, up to and excluding the previous marked index (cyclically). If $j$ is the only marked index, its run has all $n$ states and ends with $j+1$. The runs of a plan partition the states. Position $i$ of a run is its $(i+1)$-th entry.
+
+\begin{proposition}[Passive delivery]\label{prop:passive}
+For $n\ge2$ and $0<r<1$, $n\Vp=1/\sigma_{n-1}(r)$. The minimum is attained with a uniform distribution of states.
+\end{proposition}
+\begin{proof}
+\emph{Step 1 (plans without marks).} If $\omega$ has no marked index, \eqref{eq:passiveob} around the cycle gives $q^\omega=0$.
+
+\emph{Step 2 (a bound for each plan).} Let $\omega$ have marked indices, let $H_\omega=\sum_{j:\omega_j=1}q^\omega_j$ (high states of purchases) and $\Lambda_\omega=\sum_{j:\omega_j=1}q^\omega_{j+1}$ (low states of purchases). In the run of a marked index $j$, every entry after the first is an unmarked index, so by \eqref{eq:passiveob} its mass is at most $r$ times the mass of the preceding entry; the mass at position $i$ is at most $r^iq^\omega_j$. A run of length $\ell\le n-1$ thus carries mass at most $\sigma_{n-1}(r)q^\omega_j$. If $j$ is the only marked index, its run has length $n$; its last entry is the low state $j+1$ of the purchase, whose mass is part of $\Lambda_\omega$, and the other $n-1$ entries carry at most $\sigma_{n-1}(r)q^\omega_j$. Adding over runs, and using $\sigma_{n-1}(r)\ge1$, the total mass of $\omega$ is at most $\sigma_{n-1}(r)(H_\omega+\Lambda_\omega)$.
+
+\emph{Step 3 (lower bound).} Adding over plans, $1\le\sigma_{n-1}(r)\sum_\omega(H_\omega+\Lambda_\omega)$, and $\sum_\omega(H_\omega+\Lambda_\omega)$ is the sum over experiments of the probability of investment, at most $n\Vp$. So $n\Vp\ge1/\sigma_{n-1}(r)$.
+
+\emph{Step 4 (attainment).} For each $j$, let plan $\omega^{(j)}$ invest only in experiment $j$ and give it masses $1,r,\dots,r^{n-2}$ on the states $j,j-1,\dots,j-n+2$ and $0$ on state $j+1$. Mix the $n$ rotations with equal weights, tell the buyer her rotation, and normalize by $n\sigma_{n-1}(r)$. Rejection inequalities hold with equality, except in experiment $j+1$, where the high state has mass zero; purchase in experiment $j$ is strictly optimal because its low state has mass zero. The distribution of states is uniform, and each experiment has probability of investment $1/[n\sigma_{n-1}(r)]$.
+\end{proof}
+
+\subsection{Strategic notification}\label{sec:strategic}
+Now an informed intermediary decides how widely to deliver. It observes the state and may receive a private signal; the common prior covers the state, the buyer's signal and the intermediary's signal, and is fixed across experiments. The experiment is assigned independently of the state and the signals and is known to both. In experiment $j$, if the state is $j$ or $j+1$, the intermediary chooses \emph{standard} delivery, under which the offer arrives with probability $1/2$, or \emph{expanded} delivery, under which it arrives with certainty; the delivery lottery is independent of everything else. The buyer sees only whether an offer arrives. The intermediary earns $1/2$ for each delivered offer that the buyer rejects and pays $1/8$ for expansion. An equilibrium is a Bayesian Nash equilibrium of each experiment under the common prior. The observer records investment only. Let $\Vs$ be the infimum, over priors, signal structures and equilibria, of the largest probability of investment across experiments.
+
+\emph{The intermediary's choice.} Let $\kappa$ be the probability, given the intermediary's information and the experiment, that the buyer invests if an offer arrives. Standard delivery yields $\frac12\cdot\frac12(1-\kappa)$ and expanded delivery $\frac12(1-\kappa)-\frac18$. So expansion is optimal if and only if $\kappa\le1/2$, and standard delivery is optimal if and only if $\kappa\ge1/2$.
+
+\emph{Zero investment.} If no investment occurs in some equilibrium, then wherever an offer can arrive with positive probability it is rejected, so $\kappa=0$ at every information of positive probability, expansion is strictly optimal, and delivery is certain. The rejection inequalities are then those of the passive cycle, and Proposition~\ref{prop:cycle} applies unchanged, including the threshold in (b). Strategic delivery matters only when some investment occurs.
+
+\begin{theorem}[Distance with strategic delivery]\label{th:strategic}
+Let $n\ge2$ and $0<r<1$. If $r<1/2$, let $T$ be the value of the program
+\begin{align*}
+T=\max\ &\sum_{i=0}^{n-2}\xi_i\quad\text{subject to}\quad \xi_0=1,\quad \sum_{i=1}^{n-2}\zeta_i\le1,\\
+&0\le\zeta_i\le\xi_i,\quad \xi_i\le r\xi_{i-1}+\zeta_i/2\qquad(1\le i\le n-2).
+\end{align*}
+If $1/2\le r<1$, let $T=\sigma_{n-1}(r)+1/[2(1-r)]$. Then
+\[
+n\Vs=\frac1{2T},
+\]
+and the infimum is attained, with a uniform distribution of states.
+\end{theorem}
+
+In the program, $\xi_i$ is the mass at position $i$ of a run, relative to the mass of its purchase, and $\zeta_i$ is the part of it that receives standard delivery in its high state. For $n=2$ the program has no constraints and $T=1$.
+
+\begin{proposition}[The chain in closed form]\label{prop:chain}
+Let $n\ge2$ and $0<r<1/2$.
+\textup{(a)} Let $p$ be the largest integer in $\{0,\dots,n-2\}$ with $\sum_{i=1}^p(2r)^i\le1$, and $R=1-\sum_{i=1}^p(2r)^i\ge0$. Then
+\begin{equation}\label{eq:Tclosed}
+T=\sigma_{p+1}(2r)+\bigl[r(2r)^p+R/2\bigr]\sigma_{n-2-p}(r).
+\end{equation}
+\textup{(b)} If $r\le1/4$, then $p=n-2$ and $T=\sigma_{n-1}(2r)$.
+\textup{(c)} As $r$ rises to $1/2$, $T$ tends to $3-2^{3-n}$, while at $r=1/2$ the value in Theorem~\ref{th:strategic} is $T=3-2^{2-n}$; $T$ jumps up by $2^{2-n}$. Hence $n\Vs$ falls discontinuously at $r=1/2$, from $1/[2(3-2^{3-n})]$ to $1/[2(3-2^{2-n})]$, for every $n\ge2$.
+\end{proposition}
+
+For $n=5$ the jump is from $2/11$ to $4/23$.
+
+\emph{Example.} With $n=5$ and $r=0.1$, passive delivery gives $n\Vp=1/\sigma_4(0.1)=0.90009$ and strategic delivery gives $n\Vs=1/(2\sigma_4(0.2))=0.40064$. Standard delivery limits purchases, and selection into receipt changes the buyer's posterior; the reduction is larger than a mechanical halving of the passive distance.
+
+\subsection{Proofs of Theorem~\ref{th:strategic} and Proposition~\ref{prop:chain}}\label{sec:proofs}
+\emph{Step 1 (reduction to plans).} Fix an equilibrium. As in Section~\ref{sec:passive}, group the realizations by the buyer's plan $\omega$; randomization by either player can be drawn before the experiment is assigned, since only the joint distribution within each experiment matters. Let $q^\omega_\theta$ be the probability of plan $\omega$ and state $\theta$, and let $s^\omega_j\le q^\omega_j$ be the probability of plan $\omega$, state $j$ and standard delivery in experiment $j$ (in which $j$ is the high state). For an unmarked index $j$ of $\omega$, the buyers with plan $\omega$ reject in experiment $j$. The delivered mass in the high state is $q^\omega_j-s^\omega_j/2$ and in the low state at most $q^\omega_{j+1}$, so aggregation as in Lemma~\ref{lem:aggregation} gives
+\begin{equation}\label{eq:flow}
+q^\omega_j-s^\omega_j/2\le r\,q^\omega_{j+1}\qquad(\omega_j=0).
+\end{equation}
+Let $H=\sum_\omega\sum_{j:\omega_j=1}q^\omega_j$ and $\Lambda=\sum_\omega\sum_{j:\omega_j=1}q^\omega_{j+1}$ be the masses of the high and low states of purchases, and $Z=\sum_\omega\sum_{j:\omega_j=0}s^\omega_j$ the standard-delivery mass in the high states of rejections. Every eligible offer arrives with probability at least $1/2$, so the sum over experiments of the probability of investment is at least $(H+\Lambda)/2$.
+
+\emph{Step 2 ($Z\le H$).} In experiment $j$ and state $j$, standard delivery is chosen only at information where it is optimal, that is, where the conditional probability of a plan with $\omega_j=1$ is at least $1/2$. Adding over such information, weighted by the probability of choosing standard delivery, the standard-delivery mass on plans with $\omega_j=0$ is at most that on plans with $\omega_j=1$, which is at most $\sum_{\omega:\omega_j=1}q^\omega_j$. Adding over $j$ gives $Z\le H$.
+
+\emph{Step 3 (lower bound for $r<1/2$).} If $\omega$ has no marked index, \eqref{eq:flow} and $s^\omega_j\le q^\omega_j$ give $q^\omega_j\le2rq^\omega_{j+1}$ for every $j$, and around the cycle $q^\omega=0$ because $2r<1$. For the other plans form runs as in Section~\ref{sec:passive}. In a run of length $n$ (a plan with a single marked index), set aside the mass of its last entry, the low state of the purchase, which is counted in $\Lambda$. All remaining runs have at most $n-1$ entries; give the missing positions mass zero. For position $i=0,\dots,n-2$ let $X_i$ be the total mass at position $i$ over all runs of all plans, and $Z_i$ the total standard-delivery mass there for $i\ge1$. Then $X_0=H$; by \eqref{eq:flow}, $X_i\le rX_{i-1}+Z_i/2$ and $0\le Z_i\le X_i$ for $1\le i\le n-2$; and $\sum_{i\ge1}Z_i\le Z\le H$ by Step~2. If $H>0$, $(X_i/H,Z_i/H)$ is feasible for the program of Theorem~\ref{th:strategic}, so $\sum_iX_i\le TH$; if $H=0$, the same inequalities give $X_i=0$. Hence
+\[
+1\le TH+\Lambda\le T(H+\Lambda),
+\]
+as $T\ge1$, and the sum over experiments of the probability of investment is at least $1/(2T)$. So $n\Vs\ge1/(2T)$.
+
+\emph{Step 4 (lower bound for every $r$).} For a plan with no marked index, adding \eqref{eq:flow} over all $j$ gives $(1-r)\sum_jq^\omega_j\le\frac12\sum_js^\omega_j$, so its mass is at most its standard-delivery mass divided by $2(1-r)$. In a run of a marked index with peak mass $h$, repeated substitution in \eqref{eq:flow} gives, at position $i$, mass at most $r^ih+\sum_{l=1}^ir^{i-l}s_l/2$, where $s_l$ is the standard-delivery mass at position $l$. Adding over the at most $n-1$ retained positions, the run carries at most $\sigma_{n-1}(r)h+\sum_ls_l/[2(1-r)]$. Adding over all plans and the set-aside masses,
+\[
+1\le\sigma_{n-1}(r)H+\frac Z{2(1-r)}+\Lambda\le\Bigl[\sigma_{n-1}(r)+\frac1{2(1-r)}\Bigr](H+\Lambda),
+\]
+using $Z\le H$. For $r\ge1/2$ this is $1\le T(H+\Lambda)$ and gives $n\Vs\ge1/(2T)$.
+
+\emph{Step 5 (attainment for $r<1/2$).} Take a maximizer $(\xi,\zeta)$ of the program (it exists: the feasible set is compact). For each $j$, let plan $\omega^{(j)}$ invest only in experiment $j$, with mass $\xi_i$ on state $j-i$ for $i=0,\dots,n-2$ and mass $0$ on state $j+1$. Recommend to the intermediary: expanded delivery in every low state; standard delivery in the high state $j$ of the purchase; in the high state $j-i$, $i\ge1$, standard delivery on mass $\zeta_i$ and expanded delivery on the rest. Mix the $n$ rotations with equal weights and normalize by $nT$. The buyer learns her rotation; the intermediary learns the state and its two recommendations (for the experiment in which the state is high and the one in which it is low), not the rotation. Then:
+(i) Buyer. In experiment $j-i$, $1\le i\le n-2$, the delivered high mass is $\xi_i-\zeta_i/2\le r\xi_{i-1}$, the delivered low mass, so rejection is optimal. In experiment $j+1$ the high state has mass zero. In experiment $j$ the low state has mass zero, so purchase is strictly optimal.
+(ii) Intermediary, low states. A buyer who invests in the experiment in which state $\theta$ is low belongs to the rotation that gives $\theta$ mass zero; so $\kappa=0$ and expansion is optimal.
+(iii) Intermediary, high states. Given state $\theta$, the uniform mixture over rotations places at $\theta$ unnormalized purchase mass $\xi_0=1$ (the rotation that purchases in experiment $\theta$), all with standard delivery, and rejection mass $\sum_{i\ge1}\zeta_i\le1$ with standard delivery. Given a recommendation of standard delivery, $\kappa\ge1/2$; given expanded delivery, the buyer rejects, so $\kappa=0$. The low-state recommendation is always expanded and carries no information. So obeying is optimal.
+Each experiment has probability of investment $\frac12\cdot1/(nT)$, so $n\Vs=1/(2T)$; the distribution of states is uniform.
+
+\emph{Step 6 (attainment for $r\ge1/2$).} Use the rotated plans $\omega^{(j)}$ with masses $1,r,\dots,r^{n-2}$ on the states $j,j-1,\dots,j-n+2$ and $0$ on $j+1$, with standard delivery only in the high state $j$ of the purchase and expanded delivery elsewhere. Add a plan that rejects everywhere, with unnormalized mass $w=1/[2(1-r)]$ on every state; in its high states recommend standard delivery with probability $\varphi=2(1-r)\le1$ and expansion otherwise, and expand in its low states. Normalize the total. Then:
+(i) Buyer. For the rotations, rejection holds with equality in experiments $j-1,\dots,j-n+2$, trivially in experiment $j+1$, and purchase in experiment $j$ is strictly optimal. For the rejecting plan the delivered high mass in each experiment is $w(1-\varphi/2)=wr$ and the delivered low mass is $w$, so rejection holds with equality.
+(ii) Intermediary, low states: as in Step~5, $\kappa=0$.
+(iii) Intermediary, high states. Given state $\theta$ and a recommendation of standard delivery, the purchase mass is $1$ and the rejection mass is $w\varphi=1$, so $\kappa=1/2$ and standard delivery is optimal. Given expanded delivery, $\kappa=0$. The intermediary learns neither the rotation nor whether the buyer has the rejecting plan.
+The unnormalized total mass is $n\sigma_{n-1}(r)+nw=nT$, and each experiment has probability of investment $\frac12\cdot1/(nT)$. With Steps~3 and~4 this proves Theorem~\ref{th:strategic}.
+
+\emph{Step 7 (Proposition~\ref{prop:chain}(a) and (b)).} Let $r<1/2$. At a maximizer we may take $\xi_i=r\xi_{i-1}+\zeta_i/2$: raising $\xi_i$ to this value raises the objective and relaxes the constraints at $i$ and $i+1$. The constraint $\zeta_i\le\xi_i$ then reads $\zeta_i\le2r\xi_{i-1}$, and
+\[
+\xi_i=r^i+\sum_{l=1}^ir^{i-l}\zeta_l/2,\qquad \sum_{i=0}^{n-2}\xi_i=\sigma_{n-1}(r)+\sum_{l=1}^{n-2}\frac{\zeta_l}2\,\sigma_{n-1-l}(r).
+\]
+The coefficient $\sigma_{n-1-l}(r)$ strictly decreases in $l$. Take a maximizer and suppose that some $l$ has $\zeta_l<2r\xi_{l-1}$ while some later index has $\zeta>0$; let $l'$ be the last index with $\zeta_{l'}>0$. Moving a small amount $\eta$ of standard-delivery mass from $l'$ to $l$ keeps the budget, raises the objective by $\frac\eta2[\sigma_{n-1-l}(r)-\sigma_{n-1-l'}(r)]>0$, keeps $\zeta_l\le2r\xi_{l-1}$ for small $\eta$, raises $\xi_k$ for $l\le k<l'$ (so the constraints there only relax), lowers $\zeta_{l'}$ while $\xi_{l'-1}$ does not fall, and leaves $\zeta_k=0$ for $k>l'$. This contradicts maximality. Likewise, if the budget is not exhausted, raising some $\zeta_l<2r\xi_{l-1}$ raises the objective. Hence at a maximizer the positions are filled in order: $\zeta_l=2r\xi_{l-1}$, so $\xi_l=\zeta_l=(2r)^l$, for $1\le l\le p'$; position $p'+1$ (if $p'<n-2$) receives the rest of the budget, which is less than its cap $(2r)^{p'+1}$; later positions receive nothing; and the budget is exhausted unless $p'=n-2$. These conditions determine $p'$: it is the largest integer in $\{0,\dots,n-2\}$ with $\sum_{i=1}^{p'}(2r)^i\le1$, that is, $p'=p$ of (a). Then $\zeta_{p+1}=R$ (if $p<n-2$), $\xi_{p+1}=r(2r)^p+R/2$, and $\xi_i=r^{i-p-1}\xi_{p+1}$ for $p+1<i\le n-2$. Adding, $T=\sum_{i=0}^p(2r)^i+\xi_{p+1}\sigma_{n-2-p}(r)$, which is \eqref{eq:Tclosed} (for $p=n-2$ the second term is zero). For (b): if $r\le1/4$, $\sum_{i\ge1}(2r)^i=2r/(1-2r)\le1$, so $p=n-2$.
+
+\emph{Step 8 (Proposition~\ref{prop:chain}(c)).} For $n=2$, $p=0$ and $T=1=3-2^{1}$ for $r<1/2$. For $n=3$, $p=1$ and $T=1+2r\to2=3-2^0$. For $n\ge4$ and $r$ close to $1/2$, $2r\le1<2r+4r^2$, so $p=1$, $R=1-2r$ and $T=1+2r+[2r^2+(1-2r)/2]\sigma_{n-3}(r)\to2+\frac12\sigma_{n-3}(\tfrac12)=3-2^{3-n}$. At $r=1/2$, $T=\sigma_{n-1}(\tfrac12)+1=3-2^{2-n}$, which exceeds the limit by $2^{2-n}$.\hfill$\square$
+
+\subsection{Recording eligibility}\label{sec:eligibility}
+Return to passive delivery and suppose the observer records, in each experiment, not only investment but also how often an offer could arrive, the \emph{eligibility} frequency. If the population has a uniform distribution of states, experiment $j$ shows eligibility frequency $\nu=2/n$, and an explanation must reproduce it: $q_j+q_{j+1}=\nu$.
+
+\begin{proposition}[Recorded eligibility]\label{prop:eligibility}
+Let $n\ge3$ and $0<r<1$.
+\textup{(a)} For any two adjacent experiments $j$ and $j+1$, no prior satisfies the rejection inequalities \eqref{eq:cycleineq} of both and reproduces both eligibility frequencies $\nu$.
+\textup{(b)} For a single experiment, some prior does.
+\textup{(c)} Suppose the eligibility frequencies of experiments $j$ and $j+1$ are known only to lie within $\tau$ of $\nu$. An explanation of experiments $j$ and $j+1$ must give state $j+1$ a probability between $(\nu-\tau)/(1+r)$ and $r(\nu+\tau)/(1+r)$, so $\tau\ge\nu(1-r)/(1+r)$ is necessary. For $n\ge4$ this condition is also sufficient. For $n=3$ an explanation exists if and only if $\tau\ge(1-r)(2+r)/[3(1+r+r^2)]$, which exceeds $\nu(1-r)/(1+r)$.
+\end{proposition}
+\begin{proof}
+(a) The two frequencies give $q_j=q_{j+2}$, and rejection gives $q_j\le rq_{j+1}\le r^2q_{j+2}=r^2q_j$, so $q_j=0$. Then $q_{j+1}=\nu>0$ while $q_{j+1}\le rq_{j+2}=rq_j=0$, a contradiction.
+(b) Put $q_j=0$, $q_{j+1}=\nu$ and spread $1-\nu$ over the other $n-2$ states.
+(c) \emph{Necessity.} From $q_j+q_{j+1}\ge\nu-\tau$ and $q_j\le rq_{j+1}$, $(1+r)q_{j+1}\ge\nu-\tau$. From $q_{j+1}\le rq_{j+2}$ and $q_{j+2}\le\nu+\tau-q_{j+1}$, $(1+r)q_{j+1}\le r(\nu+\tau)$. The two bounds are compatible only if $\nu-\tau\le r(\nu+\tau)$.
+
+\emph{Sufficiency for $n\ge4$.} If $\tau\ge\nu$, put all probability on the states other than $j,j+1,j+2$. Otherwise let $\mu=(\nu-\tau)/(1+r)>0$ and put $q_j=r\mu$, $q_{j+1}=\mu$, $q_{j+2}=\mu/r$. Both rejection inequalities hold with equality; $q_j+q_{j+1}=\nu-\tau$; and $q_{j+1}+q_{j+2}=(\nu-\tau)/r$ lies in $[\nu-\tau,\nu+\tau]$ because $\nu-\tau\le r(\nu+\tau)$. The three masses sum to $(\nu-\tau)+\mu/r\le(\nu-\tau)+(\nu-\tau)/r\le(\nu-\tau)+(\nu+\tau)=2\nu\le1$, since $n\ge4$; the rest goes to the other states.
+
+\emph{The case $n=3$.} Now the three states are all states and $q_{j+2}=1-q_j-q_{j+1}$, so the second frequency is $1-q_j$. Write $\mu=q_{j+1}$. The rejection inequalities are $q_j\le r\mu$ and $(1+r)\mu+rq_j\le r$; they describe a polygon in the $(q_j,\mu)$ plane, and the needed tolerance is the largest of $|q_j+\mu-\tfrac23|$ and $|q_j-\tfrac13|$. Combining the two inequalities, $q_j\le r(r-rq_j)/(1+r)$, so $q_j\le q^*=r^2/(1+r+r^2)$; and $q_j+\mu$ is largest at a vertex of the polygon, which gives $q_j+\mu\le r(1+r)/(1+r+r^2)$, attained at the vertex $(q^*,\mu^*)$ with $\mu^*=r/(1+r+r^2)$ (the other vertices give $0$ and $r/(1+r)$, which is smaller because $(1+r)^2>1+r+r^2$). Both maxima are below $\tfrac23$ and $\tfrac13$ respectively, so on the polygon the tolerance equals $\max\{\tfrac23-q_j-\mu,\ \tfrac13-q_j\}$, and the vertex $(q^*,\mu^*)$ minimizes both terms at once. The smallest tolerance is therefore
+\[
+\max\Bigl\{\tfrac23-\tfrac{r(1+r)}{1+r+r^2},\ \tfrac13-\tfrac{r^2}{1+r+r^2}\Bigr\}=\tfrac23-\tfrac{r(1+r)}{1+r+r^2}=\frac{(1-r)(2+r)}{3(1+r+r^2)},
+\]
+the first term being the larger because their difference is $(1-r)^2/[3(1+r+r^2)]\ge0$. It exceeds $\nu(1-r)/(1+r)=2(1-r)/[3(1+r)]$ because $(2+r)(1+r)-2(1+r+r^2)=r(1-r)>0$.
+\end{proof}
+
+With investment alone, every $n-1$ experiments can be explained (Proposition~\ref{prop:cycle}(a)); with eligibility recorded, two adjacent experiments cannot. If the uniform distribution of states is known, a single experiment already contradicts every explanation, since $q_j=q_{j+1}>0$ violates \eqref{eq:cycleineq}. The same arguments apply with a reduction $d<1-2t/(1+L)$ in place of correct beliefs, after replacing $r$ by the adjusted ratio $r(d)<1$ of Proposition~\ref{prop:cycle}; at or above that threshold the uniform prior explains everything. The general point that observing choice or consideration sets sharpens identification and testing is familiar from the literature on consideration sets cited in Section~\ref{sec:lit}; Proposition~\ref{prop:eligibility} quantifies it for the cycle. In the strategic model receipt is endogenous, and substituting eligibility frequencies into its posterior inequalities would in general be wrong.
+
+\section{Limits}\label{sec:limits}
+\emph{What is represented.} A representation here is one prior and one signal structure fixed across experiments, with the beliefs about the diagnostic of Section~\ref{sec:model}. A violation rejects this class of explanations. It does not identify unawareness, since universal rejection is also produced by pessimism, inattention, model error or an arbitrary cost of investing, and it does not refute the Harsanyi framework. A common distribution across experiments is justified only if assignment does not select different populations.
+
+\emph{The ratio bound.} The ratio $K$ refers to a given finite set of states; splitting states changes it.
+
+\emph{The joint problem.} Theorem~\ref{th:joint} reduces the joint supremum to a finite problem with $2^n$ patterns, which is bilinear in $(d,y)$ and the aggregated variables. Beyond the region of Theorem~\ref{th:boundary} we have no closed form, no claim of polynomial running time, and no claim that the supremum is attained by a finite system; the replicated systems in the proof can need many states. The value in the example of Section~\ref{sec:example} is not known: it lies in $[1/7,0.2)$.
+
+\emph{Numerical brackets.} The grid brackets of Proposition~\ref{prop:grid} converge, but the upper bracket converges slowly; the computed brackets use floating-point linear programs and are not rigorous certificates.
+
+\emph{The strategic model.} Theorem~\ref{th:strategic} uses particular primitives: delivery probabilities $1/2$ and $1$, a reward $1/2$ for a delivered and rejected offer, an expansion cost $1/8$, an intermediary informed of the state, and a buyer who sees only receipt. The threshold $\kappa=1/2$, and with it the jump at $r=1/2$, come from these numbers; other primitives can change the threshold. The construction for $r\ge1/2$ relies on the intermediary not learning whether the buyer has the rejecting plan; we have not studied intermediaries with more information about the buyer.
+
+\emph{Recorded eligibility.} Proposition~\ref{prop:eligibility} assumes passive delivery, a uniform population and $n\ge3$; with $n=2$ the two experiments are already the whole cycle.
+
+\emph{Computations.} The programs check the constructions and the values for small $n$ and selected parameters (Appendix~\ref{app:programs}). They do not verify any statement for all parameters.
+
+\section{Conclusion}\label{sec:conclusion}
+When the data show universal rejection, changing the prior is a natural way to defend a Bayesian model. Theorem~\ref{th:prior} prices that defense: for a large system to require a substantial change in perceived accuracy, the explanations of its smaller collections must place very different probabilities on some states. If those explanations must also give the buyer frequent opportunities to invest, large changes become unsustainable (Proposition~\ref{prop:exposure} and Theorem~\ref{th:boundary}).
+
+The cycle separates two empirical questions. If one observes only investment, every proper collection of experiments can be explained, and only the full set reveals a contradiction. In the same design with at least three experiments, recording eligibility in two neighboring experiments is enough. A study of this kind should keep the denominator of eligible participants, log delivery, distinguish an attempted notification from a received one, and assign experiments independently of the environment. Selective delivery by an informed intermediary can lower the distance from universal rejection well below the passive value, but it cannot restore an exact explanation of zero investment.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemma~\ref{lem:aggregation}, Theorems~\ref{th:prior}, \ref{th:joint}, \ref{th:boundary} and~\ref{th:strategic}, Corollary~\ref{cor:implication}, Propositions~\ref{prop:exposure}, \ref{prop:grid}, \ref{prop:cycle}, \ref{prop:passive}, \ref{prop:chain} and~\ref{prop:eligibility}, Remark~\ref{rem:cycleexposure}, and the bounds $1/7\le\cD(3,2,1,0.4)<0.2$ of Section~\ref{sec:example}. \emph{Proved and checked by computation:} in exact rational arithmetic, the attaining system of Theorem~\ref{th:prior} with its exposure $\alpha_0$ for six values of $K$, with $t=2/5$ and $n=2,\dots,31$ and with four further values of $t$ and $n=2,\dots,16$ (including cases with $t(n+K-1)<1$); the example of Section~\ref{sec:example}; the closed form of Proposition~\ref{prop:chain} against the greedy chain for $n=2,\dots,30$, the equilibrium constructions of Theorem~\ref{th:strategic} and the construction of Proposition~\ref{prop:passive}, with every obedience condition, for $n=2,\dots,9$ and fourteen values of $r$; the jump of Proposition~\ref{prop:chain}(c) for $n=2,\dots,9$. In floating point, the value of Theorem~\ref{th:strategic} against a full equilibrium linear program without symmetry assumptions for $n=2,\dots,7$; Proposition~\ref{prop:passive} against an enumeration of all plans; Proposition~\ref{prop:eligibility}(a) and~(b) for $n=3,\dots,30$ and $r=1/10$, and the tolerance thresholds of~(c) for $n=3,4,5$ and several $r$ (exact witnesses at the threshold, linear programs below it) (Appendix~\ref{app:programs}). \emph{Computed:} the grid brackets of Section~\ref{sec:grid} (floating point). \emph{Taken from the literature:} the minimax theorem for finite zero-sum games, the cycle criterion for difference constraints (Shostak, 1981), and the obedience approach to linked predictions with fixed latent information (Bergemann, Brooks and Morris, 2022).
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: a representation means one prior and one signal structure across experiments, and a violation does not identify unawareness; ratio bounds depend on the set of states; the joint problem has no closed form beyond the region of Theorem~\ref{th:boundary}, and its numerical brackets are floating point; the strategic results use specific payoffs and information.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/limits-of-bayesian-representation}. Appendix~\ref{app:programs} describes them, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\appendix
+\section{Programs and checks}\label{app:programs}
+The programs are in the folder \texttt{code} of the repository and use Python with NumPy, SciPy (HiGHS linear programming) and Matplotlib. Exact checks use rational arithmetic (Python fractions); linear programs are solved in floating point with tolerance $10^{-7}$ or better. Each program writes its printed output to the folder \texttt{results}.
+
+\emph{Prior bound} (\texttt{prior\_regularity.py}). For $K\in\{1,11/10,2,7,n,n^2\}$, with $t=2/5$ and $n=2,\dots,31$ and with $t\in\{1/20,1/10,1/2,9/10\}$ and $n=2,\dots,16$, the program checks exactly that the local explanations of the attaining system of Theorem~\ref{th:prior} bind and have exposure $\alpha_0$ of \eqref{eq:alpha0}, and that the uniform prior binds at $D_K$; for $t=2/5$ and $n\ge3$ a linear program confirms that the largest common rejection margin is zero at $D_K$ and $c(d-D_K)/n<0$ at $d=D_K-10^{-4}$, with $c$ the own-state delivery of Step~5. (For $K=1$ the second trial lies outside the model, since $d<0$; it checks the algebra only.) It also checks the example of Section~\ref{sec:example} exactly.
+
+\emph{Grid brackets} (\texttt{joint\_brackets.py}). The program computes $\ell_M$ and $\min\{\upsilon_M,D_K,D_\alpha\}$ of Proposition~\ref{prop:grid} by bisection on $[0,\min\{D_K,D_\alpha\}]$ for $n=3$, $K=2$, $t=0.4$: for $\alpha=1$ with $M=6$, $24$ and $60$, giving $[0.14258,0.2]$, $[0.14285,0.2]$ and $[0.14282,0.2]$ (bisection errors $4\cdot10^{-4}$, $10^{-5}$ and $5\cdot10^{-5}$), and for $\alpha=0.5$ with $M=24$, giving $[0.19999,0.2]$.
+
+\emph{Cycle} (\texttt{cycle\_distances.py}). For $n=2,\dots,9$ and fourteen ratios $r$ from $1/50$ to $99/100$, including $r=1/4$, values just below $1/2$, and $1/2$, the program builds the equilibria of Steps~5 and~6 of Section~\ref{sec:proofs} and the construction of Proposition~\ref{prop:passive} in rational arithmetic, checks every obedience condition of the buyer and the intermediary, and compares the distances with $1/(2T)$ and $1/\sigma_{n-1}(r)$; it checks the closed form of Proposition~\ref{prop:chain} against the constraints of the program and against the greedy chain of Step~7 (for $n=2,\dots,30$ and 101 ratios below $1/2$), and the jump at $r=1/2$. For $n=2,\dots,7$ it solves the chain program and a full equilibrium linear program, with one variable for each plan, state and pair of recommendations to the intermediary and no symmetry assumed, and compares both with the closed form; for four ratios it minimizes over all buyer plans under passive delivery. It also computes the numbers of the example in Section~\ref{sec:strategic}.
+
+\emph{Eligibility} (\texttt{eligibility.py}). For $n=3,\dots,30$ and $r=1/10$, a feasibility linear program confirms that one experiment with recorded eligibility can be explained and two or three adjacent ones cannot; for one experiment an exact witness is checked. For $n=3,4,5$ and five ratios it checks the witnesses of Proposition~\ref{prop:eligibility}(c) exactly at the threshold tolerance and confirms by linear programming that no explanation exists $10^{-4}$ below it.
+
+\emph{Figure} (\texttt{figure.py}). The program draws Figure~\ref{fig:frontiers} from the closed forms of Theorem~\ref{th:prior}, Proposition~\ref{prop:passive}, Theorem~\ref{th:strategic} and Proposition~\ref{prop:chain}.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{aap} Abaluck, J., and Adams-Prassl, A. (2021).
+What do consumers consider before they choose? Identification from asymmetric demand responses.
+\emph{Quarterly Journal of Economics}, 136(3), 1611--1663.
+\href{https://doi.org/10.1093/qje/qjab008}{doi:10.1093/qje/qjab008}.
+
+\bibitem{afriat} Afriat, S. N. (1967).
+The construction of utility functions from expenditure data.
+\emph{International Economic Review}, 8(1), 67--77.
+\href{https://doi.org/10.2307/2525382}{doi:10.2307/2525382}.
+
+\bibitem{bcmt} Barseghyan, L., Coughlin, M., Molinari, F., and Teitelbaum, J. C. (2021).
+Heterogeneous choice sets and preferences.
+\emph{Econometrica}, 89(5), 2015--2048.
+\href{https://doi.org/10.3982/ECTA17448}{doi:10.3982/ECTA17448}.
+
+\bibitem{bbm} Bergemann, D., Brooks, B., and Morris, S. (2022).
+Counterfactuals with latent information.
+\emph{American Economic Review}, 112(1), 343--368.
+\href{https://doi.org/10.1257/aer.20210496}{doi:10.1257/aer.20210496}.
+
+\bibitem{bm} Bergemann, D., and Morris, S. (2016).
+Bayes correlated equilibrium and the comparison of information structures in games.
+\emph{Theoretical Economics}, 11(2), 487--522.
+\href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+
+\bibitem{cm} Caplin, A., and Martin, D. (2015).
+A testable theory of imperfect perception.
+\emph{Economic Journal}, 125(582), 184--202.
+\href{https://doi.org/10.1111/ecoj.12130}{doi:10.1111/ecoj.12130}.
+
+\bibitem{cmms} Cattaneo, M. D., Ma, X., Masatlioglu, Y., and Suleymanov, E. (2020).
+A random attention model.
+\emph{Journal of Political Economy}, 128(7), 2796--2836.
+\href{https://doi.org/10.1086/706861}{doi:10.1086/706861}.
+
+\bibitem{dlr} Dekel, E., Lipman, B. L., and Rustichini, A. (1998).
+Standard state-space models preclude unawareness.
+\emph{Econometrica}, 66(1), 159--173.
+\href{https://doi.org/10.2307/2998545}{doi:10.2307/2998545}.
+
+\bibitem{dh} DeRobertis, L., and Hartigan, J. A. (1981).
+Bayesian inference using intervals of measures.
+\emph{Annals of Statistics}, 9(2), 235--244.
+\href{https://doi.org/10.1214/aos/1176345391}{doi:10.1214/aos/1176345391}.
+
+\bibitem{ep} Esponda, I., and Pouzo, D. (2016).
+Berk--Nash equilibrium: A framework for modeling agents with misspecified models.
+\emph{Econometrica}, 84(3), 1093--1130.
+\href{https://doi.org/10.3982/ECTA12609}{doi:10.3982/ECTA12609}.
+
+\bibitem{feinberg} Feinberg, Y. (2000).
+Characterizing common priors in the form of posteriors.
+\emph{Journal of Economic Theory}, 91(2), 127--179.
+\href{https://doi.org/10.1006/jeth.1999.2592}{doi:10.1006/jeth.1999.2592}.
+
+\bibitem{harsanyi} Harsanyi, J. C. (1967).
+Games with incomplete information played by ``Bayesian'' players, I--III. Part I. The basic model.
+\emph{Management Science}, 14(3), 159--182.
+\href{https://doi.org/10.1287/mnsc.14.3.159}{doi:10.1287/mnsc.14.3.159}.
+
+\bibitem{harsanyi3} Harsanyi, J. C. (1968).
+Games with incomplete information played by ``Bayesian'' players, Part III. The basic probability distribution of the game.
+\emph{Management Science}, 14(7), 486--502.
+\href{https://doi.org/10.1287/mnsc.14.7.486}{doi:10.1287/mnsc.14.7.486}.
+
+\bibitem{hms06} Heifetz, A., Meier, M., and Schipper, B. C. (2006).
+Interactive unawareness.
+\emph{Journal of Economic Theory}, 130(1), 78--94.
+\href{https://doi.org/10.1016/j.jet.2005.02.007}{doi:10.1016/j.jet.2005.02.007}.
+
+\bibitem{hms13} Heifetz, A., Meier, M., and Schipper, B. C. (2013).
+Unawareness, beliefs, and speculative trade.
+\emph{Games and Economic Behavior}, 77(1), 100--121.
+\href{https://doi.org/10.1016/j.geb.2012.09.003}{doi:10.1016/j.geb.2012.09.003}.
+
+\bibitem{hellman} Hellman, Z. (2013).
+Almost common priors.
+\emph{International Journal of Game Theory}, 42(2), 399--410.
+\href{https://doi.org/10.1007/s00182-012-0347-5}{doi:10.1007/s00182-012-0347-5}.
+
+\bibitem{hs} Hellman, Z., and Samet, D. (2012).
+How common are common priors?
+\emph{Games and Economic Behavior}, 74(2), 517--525.
+\href{https://doi.org/10.1016/j.geb.2011.08.008}{doi:10.1016/j.geb.2011.08.008}.
+
+\bibitem{hellwig} Hellwig, M. F. (2013).
+From posteriors to priors via cycles: An addendum.
+\emph{Economics Letters}, 118(3), 455--458.
+\href{https://doi.org/10.1016/j.econlet.2012.12.008}{doi:10.1016/j.econlet.2012.12.008}.
+
+\bibitem{hlqt} Hu, G., Li, J., Quah, J. K.-H., and Tang, R. (2026).
+Coarse revealed preference.
+\emph{Theoretical Economics}, 21(2), 351--372.
+\href{https://doi.org/10.3982/TE6410}{doi:10.3982/TE6410}.
+
+\bibitem{kov} Kairouz, P., Oh, S., and Viswanath, P. (2016).
+Extremal mechanisms for local differential privacy.
+\emph{Journal of Machine Learning Research}, 17(17), 1--51.
+\url{https://www.jmlr.org/papers/v17/15-135.html}.
+
+\bibitem{lizero} Li, J. (2008).
+A note on unawareness and zero probability.
+PIER Working Paper 08-022, University of Pennsylvania.
+\url{https://econpapers.repec.org/paper/penpapers/08-022.htm}.
+
+\bibitem{ls} Li, Y. X., and Schipper, B. C. (2025).
+Disclosure under unawareness: An experiment.
+Working Paper 370, Department of Economics, University of California, Davis.
+\url{https://hdl.handle.net/10419/324796}.
+
+\bibitem{mm} Manzini, P., and Mariotti, M. (2014).
+Stochastic choice and consideration sets.
+\emph{Econometrica}, 82(3), 1153--1176.
+\href{https://doi.org/10.3982/ECTA10575}{doi:10.3982/ECTA10575}.
+
+\bibitem{mno} Masatlioglu, Y., Nakajima, D., and Ozbay, E. Y. (2012).
+Revealed attention.
+\emph{American Economic Review}, 102(5), 2183--2205.
+\href{https://doi.org/10.1257/aer.102.5.2183}{doi:10.1257/aer.102.5.2183}.
+
+\bibitem{morris} Morris, S. (1994).
+Trade with heterogeneous prior beliefs and asymmetric information.
+\emph{Econometrica}, 62(6), 1327--1347.
+\href{https://doi.org/10.2307/2951751}{doi:10.2307/2951751}.
+
+\bibitem{piermont} Piermont, E. (2017).
+Introspective unawareness and observable choice.
+\emph{Games and Economic Behavior}, 106, 134--152.
+\href{https://doi.org/10.1016/j.geb.2017.09.008}{doi:10.1016/j.geb.2017.09.008}.
+
+\bibitem{rn} Rodrigues-Neto, J. A. (2009).
+From posteriors to priors via cycles.
+\emph{Journal of Economic Theory}, 144(2), 876--883.
+\href{https://doi.org/10.1016/j.jet.2008.10.003}{doi:10.1016/j.jet.2008.10.003}.
+
+\bibitem{samet} Samet, D. (1998).
+Common priors and separation of convex sets.
+\emph{Games and Economic Behavior}, 24(1--2), 172--174.
+\href{https://doi.org/10.1006/game.1997.0615}{doi:10.1006/game.1997.0615}.
+
+\bibitem{schipper13} Schipper, B. C. (2013).
+Awareness-dependent subjective expected utility.
+\emph{International Journal of Game Theory}, 42(3), 725--753.
+\href{https://doi.org/10.1007/s00182-012-0321-2}{doi:10.1007/s00182-012-0321-2}.
+
+\bibitem{sy} Shmaya, E., and Yariv, L. (2016).
+Experiments on decisions under uncertainty: A theoretical framework.
+\emph{American Economic Review}, 106(7), 1775--1801.
+\href{https://doi.org/10.1257/aer.20120978}{doi:10.1257/aer.20120978}.
+
+\bibitem{shostak} Shostak, R. (1981).
+Deciding linear inequalities by computing loop residues.
+\emph{Journal of the ACM}, 28(4), 769--779.
+\href{https://doi.org/10.1145/322276.322288}{doi:10.1145/322276.322288}.
+
+\end{thebibliography}
+\end{document}
