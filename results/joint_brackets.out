@@ -1,0 +1,8 @@
+Grid brackets for the joint supremum (Proposition 7), n = 3, K = 2, t = 0.4; floating point.
+D_K = 0.2, alpha_0 = 0.625; for alpha = 1 the example of Section 4.1 gives the lower bound 1/7 = 0.142857.
+  alpha = 1.0, M = 6, 9 bisection steps: [0.14258, 0.20000]   (bisection error at most 0.00039)
+  alpha = 1.0, M = 24, 14 bisection steps: [0.14285, 0.20000]   (bisection error at most 0.00001)
+  alpha = 1.0, M = 60, 12 bisection steps: [0.14282, 0.20000]   (bisection error at most 0.00005)
+  alpha = 0.5, M = 24, 14 bisection steps: [0.19999, 0.20000]   (bisection error at most 0.00001)
+
+Done.

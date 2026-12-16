@@ -1,0 +1,29 @@
+Cycle of offers: passive and strategic delivery (Section 5)
+
+Exact checks (rational arithmetic), n = 2..9 and the ratios listed below:
+  closed form (Proposition 11(a)) = greedy chain of Step 7, exactly, on 2929 pairs, n = 2..30.
+  112 pairs (n, r): the closed form of T in Proposition 11 satisfies the constraints of
+  Theorem 10, equals sigma_{n-1}(2r) for r <= 1/4, and both equilibrium constructions of the proof
+  of Theorem 10 and the construction of Proposition 9 satisfy every obedience condition and give
+  n*V_s = 1/(2T) and n*V_p = 1/sigma_{n-1}(r) exactly.
+
+Jump at r = 1/2 (Proposition 11), exact: limit of n*V_s as r rises to 1/2, value at r = 1/2
+  n = 2: left limit 1/2, value at 1/2 1/4
+  n = 3: left limit 1/4, value at 1/2 1/5
+  n = 4: left limit 1/5, value at 1/2 2/11
+  n = 5: left limit 2/11, value at 1/2 4/23
+  n = 6: left limit 4/23, value at 1/2 8/47
+  n = 7: left limit 8/47, value at 1/2 16/95
+  n = 8: left limit 16/95, value at 1/2 32/191
+  n = 9: left limit 32/191, value at 1/2 64/383
+
+Floating point linear programs (HiGHS), tolerance 1e-7:
+  84 pairs (n, r), n = 2..7: the full equilibrium LP (no symmetry), the chain LP and
+  the closed form agree; the passive enumeration over all plans agrees with Proposition 9 on
+  the rows where it is filled in.
+
+Example of Section 5.4 (n = 5, r = 1/10):
+  n*V_p = 1/sigma_4(1/10) = 0.90009
+  n*V_s = 1/(2 sigma_4(1/5)) = 0.40064
+
+All checks passed.

@@ -1,0 +1,21 @@
+Recorded eligibility, r = 1/10, n = 3..30 (Proposition 12):
+  one regime: feasible (exact witness and LP); two or three adjacent regimes: infeasible (LP).
+
+Tolerance threshold of Proposition 12(c) (exact witness at the threshold, LP 1e-4 below it):
+  n = 3, r = 1/10: threshold 21/37 = 0.567568
+  n = 3, r = 1/4: threshold 3/7 = 0.428571
+  n = 3, r = 1/2: threshold 5/21 = 0.238095
+  n = 3, r = 2/3: threshold 8/57 = 0.140351
+  n = 3, r = 9/10: threshold 29/813 = 0.035670
+  n = 4, r = 1/10: threshold 9/22 = 0.409091
+  n = 4, r = 1/4: threshold 3/10 = 0.300000
+  n = 4, r = 1/2: threshold 1/6 = 0.166667
+  n = 4, r = 2/3: threshold 1/10 = 0.100000
+  n = 4, r = 9/10: threshold 1/38 = 0.026316
+  n = 5, r = 1/10: threshold 18/55 = 0.327273
+  n = 5, r = 1/4: threshold 6/25 = 0.240000
+  n = 5, r = 1/2: threshold 2/15 = 0.133333
+  n = 5, r = 2/3: threshold 2/25 = 0.080000
+  n = 5, r = 9/10: threshold 2/95 = 0.021053
+
+All checks passed.
