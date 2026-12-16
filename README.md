@@ -3,6 +3,7 @@
 Discovery, prior regularity and the observation of opportunities
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25265788 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25265789
 
 ## What this is
 
